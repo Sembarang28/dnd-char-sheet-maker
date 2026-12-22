@@ -18,7 +18,8 @@
 		"format": "prettier --write .",
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run && npm run test:e2e",
-		"test:e2e": "playwright install && playwright test"
+		"test:e2e": "playwright install && playwright test",
+		"db:build": "node scripts/build-db.mjs"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

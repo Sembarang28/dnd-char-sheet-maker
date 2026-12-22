@@ -1,0 +1,111 @@
+{
+	"dslVersion": 2,
+	"source": "PHB 2024 class tables and feature text (data/phb2024/class-features); entries with verified:false are not in the supplied books",
+	"entries": [
+		{ "id": "barbarian.unarmored-defense", "classId": "barbarian", "from": 1, "label": "Unarmored Defense", "effects": [{ "type": "ac-formula", "base": 10, "add": ["dex", "con"], "noArmor": true, "noShield": false }] },
+		{ "id": "barbarian.rage", "classId": "barbarian", "from": 1, "label": "Rage", "effects": [
+			{ "type": "resource", "id": "rage", "label": "Rage", "max": { "steps": [[1, 2], [3, 3], [6, 4], [12, 5], [17, 6]] }, "unlimitedFrom": 20, "recharge": "long", "shortRegain": "one" },
+			{ "type": "die", "id": "rage-damage", "label": "Rage Damage", "value": { "steps": [[1, 2], [9, 3], [16, 4]] }, "format": "+{v}" },
+			{ "type": "rider", "label": "Rage", "text": "While raging: +{rage-damage} damage on Strength attacks, Resistance to Bludgeoning/Piercing/Slashing, Advantage on Strength checks and saves." }
+		] },
+		{ "id": "barbarian.danger-sense", "classId": "barbarian", "from": 2, "label": "Danger Sense", "effects": [{ "type": "note", "text": "Danger Sense: Advantage on Dexterity saves unless Incapacitated." }] },
+		{ "id": "barbarian.extra-attack", "classId": "barbarian", "from": 5, "label": "Extra Attack", "effects": [{ "type": "attack-count", "value": 2 }] },
+		{ "id": "barbarian.fast-movement", "classId": "barbarian", "from": 5, "label": "Fast Movement", "effects": [{ "type": "speed", "value": 10, "notHeavy": true }] },
+		{ "id": "barbarian.feral-instinct", "classId": "barbarian", "from": 7, "label": "Feral Instinct", "effects": [{ "type": "initiative-advantage" }] },
+		{ "id": "barbarian.brutal-strike", "classId": "barbarian", "from": 9, "label": "Brutal Strike", "effects": [
+			{ "type": "die", "id": "brutal-strike", "label": "Brutal Strike", "value": { "steps": [[9, "1d10"], [17, "2d10"]] } },
+			{ "type": "rider", "label": "Brutal Strike", "text": "With Reckless Attack, forgo Advantage on one Strength attack: +{brutal-strike} damage and a Brutal Strike effect (two effects from level 17)." }
+		] },
+		{ "id": "barbarian.indomitable-might", "classId": "barbarian", "from": 18, "label": "Indomitable Might", "effects": [{ "type": "note", "text": "Indomitable Might: a Strength check or save total lower than your Strength score becomes your Strength score." }] },
+		{ "id": "barbarian.primal-champion", "classId": "barbarian", "from": 20, "label": "Primal Champion", "effects": [{ "type": "capstone", "abilities": { "str": 4, "con": 4 }, "max": 25 }] },
+
+		{ "id": "bard.bardic-inspiration", "classId": "bard", "from": 1, "to": 4, "label": "Bardic Inspiration", "effects": [
+			{ "type": "resource", "id": "bardic-inspiration", "label": "Bardic Inspiration", "max": { "mod": "cha", "min": 1 }, "recharge": "long" },
+			{ "type": "die", "id": "bardic-die", "label": "Bardic Die", "value": "d6" }
+		] },
+		{ "id": "bard.font-of-inspiration", "classId": "bard", "from": 5, "label": "Font of Inspiration", "effects": [
+			{ "type": "resource", "id": "bardic-inspiration", "label": "Bardic Inspiration", "max": { "mod": "cha", "min": 1 }, "recharge": "short" },
+			{ "type": "die", "id": "bardic-die", "label": "Bardic Die", "value": { "steps": [[5, "d8"], [10, "d10"], [15, "d12"]] } }
+		] },
+		{ "id": "bard.jack-of-all-trades", "classId": "bard", "from": 2, "label": "Jack of All Trades", "effects": [
+			{ "type": "skill-bonus", "skills": "all", "value": "half-prof", "nonProficientOnly": true },
+			{ "type": "initiative", "value": "half-prof" }
+		] },
+		{ "id": "bard.valor-extra-attack", "classId": "bard", "subclassId": "phb2024-bard-college-of-valor", "from": 6, "label": "Extra Attack (College of Valor)", "verified": false, "effects": [{ "type": "attack-count", "value": 2 }] },
+
+		{ "id": "cleric.protector-thaumaturge", "classId": "cleric", "from": 1, "label": "Thaumaturge", "effects": [{ "type": "skill-bonus", "skills": ["arcana", "religion"], "value": { "mod": "wis", "min": 1 }, "requiresChoice": { "id": "cleric.divine-order", "value": "thaumaturge" } }] },
+		{ "id": "cleric.channel-divinity", "classId": "cleric", "from": 2, "label": "Channel Divinity", "effects": [{ "type": "resource", "id": "channel-divinity", "label": "Channel Divinity", "max": { "steps": [[2, 2], [6, 3], [18, 4]] }, "recharge": "long", "shortRegain": "one" }] },
+		{ "id": "cleric.divine-intervention", "classId": "cleric", "from": 10, "label": "Divine Intervention", "effects": [{ "type": "resource", "id": "divine-intervention", "label": "Divine Intervention", "max": 1, "recharge": "long" }] },
+		{ "id": "cleric.blessed-strikes", "classId": "cleric", "from": 7, "label": "Blessed Strikes", "effects": [{ "type": "rider", "label": "Divine Strike (if chosen)", "text": "Once per turn on a weapon hit: +{divine-strike} Necrotic or Radiant damage." }, { "type": "die", "id": "divine-strike", "label": "Divine Strike", "value": { "steps": [[7, "1d8"], [14, "2d8"]] } }] },
+
+		{ "id": "druid.magician", "classId": "druid", "from": 1, "label": "Magician", "effects": [{ "type": "skill-bonus", "skills": ["arcana", "nature"], "value": { "mod": "wis", "min": 1 }, "requiresChoice": { "id": "druid.primal-order", "value": "magician" } }] },
+		{ "id": "druid.wild-shape", "classId": "druid", "from": 2, "label": "Wild Shape", "effects": [{ "type": "resource", "id": "wild-shape", "label": "Wild Shape", "max": { "steps": [[2, 2], [6, 3], [17, 4]] }, "recharge": "long", "shortRegain": "one" }] },
+		{ "id": "druid.wild-resurgence", "classId": "druid", "from": 5, "label": "Wild Resurgence", "effects": [{ "type": "resource", "id": "wild-resurgence", "label": "Wild Resurgence (spell slot)", "max": 1, "recharge": "long" }] },
+
+		{ "id": "fighter.defense", "classId": "fighter", "from": 1, "label": "Fighting Style: Defense", "effects": [{ "type": "ac-bonus", "value": 1, "requiresArmor": true, "requiresChoice": { "id": "fighter.fighting-style", "value": "defense" } }] },
+		{ "id": "fighter.second-wind", "classId": "fighter", "from": 1, "label": "Second Wind", "effects": [{ "type": "resource", "id": "second-wind", "label": "Second Wind", "max": { "steps": [[1, 2], [4, 3], [10, 4]] }, "recharge": "long", "shortRegain": "one" }] },
+		{ "id": "fighter.action-surge", "classId": "fighter", "from": 2, "label": "Action Surge", "effects": [{ "type": "resource", "id": "action-surge", "label": "Action Surge", "max": { "steps": [[2, 1], [17, 2]] }, "recharge": "short" }] },
+		{ "id": "fighter.extra-attack", "classId": "fighter", "from": 5, "label": "Extra Attack", "effects": [{ "type": "attack-count", "value": { "steps": [[5, 2], [11, 3], [20, 4]] } }] },
+		{ "id": "fighter.indomitable", "classId": "fighter", "from": 9, "label": "Indomitable", "effects": [{ "type": "resource", "id": "indomitable", "label": "Indomitable", "max": { "steps": [[9, 1], [13, 2], [17, 3]] }, "recharge": "long" }] },
+
+		{ "id": "monk.unarmored-defense", "classId": "monk", "from": 1, "label": "Unarmored Defense", "effects": [{ "type": "ac-formula", "base": 10, "add": ["dex", "wis"], "noArmor": true, "noShield": true }] },
+		{ "id": "monk.martial-arts", "classId": "monk", "from": 1, "label": "Martial Arts", "effects": [
+			{ "type": "die", "id": "martial-arts", "label": "Martial Arts die", "value": { "steps": [[1, "1d6"], [5, "1d8"], [11, "1d10"], [17, "1d12"]] } },
+			{ "type": "rider", "label": "Martial Arts", "text": "Unarmed Strikes and Monk weapons deal {martial-arts} using Dexterity; Bonus Action Unarmed Strike." }
+		] },
+		{ "id": "monk.focus", "classId": "monk", "from": 2, "label": "Monk's Focus", "effects": [{ "type": "resource", "id": "focus-points", "label": "Focus Points", "max": { "level": 1 }, "recharge": "short" }] },
+		{ "id": "monk.unarmored-movement", "classId": "monk", "from": 2, "label": "Unarmored Movement", "effects": [{ "type": "speed", "value": { "steps": [[2, 10], [6, 15], [10, 20], [14, 25], [18, 30] ] }, "noArmor": true, "noShield": true }] },
+		{ "id": "monk.uncanny-metabolism", "classId": "monk", "from": 2, "label": "Uncanny Metabolism", "effects": [{ "type": "resource", "id": "uncanny-metabolism", "label": "Uncanny Metabolism", "max": 1, "recharge": "long" }] },
+		{ "id": "monk.extra-attack", "classId": "monk", "from": 5, "label": "Extra Attack", "effects": [{ "type": "attack-count", "value": 2 }] },
+		{ "id": "monk.disciplined-survivor", "classId": "monk", "from": 14, "label": "Disciplined Survivor", "effects": [{ "type": "save-prof", "saves": "all" }] },
+		{ "id": "monk.superior-defense", "classId": "monk", "from": 18, "label": "Superior Defense", "effects": [{ "type": "note", "text": "Superior Defense: 3 Focus Points for 1 minute of Resistance to all damage except Force." }] },
+		{ "id": "monk.body-and-mind", "classId": "monk", "from": 20, "label": "Body and Mind", "effects": [{ "type": "capstone", "abilities": { "dex": 4, "wis": 4 }, "max": 25 }] },
+
+		{ "id": "paladin.lay-on-hands", "classId": "paladin", "from": 1, "label": "Lay On Hands", "effects": [{ "type": "resource", "id": "lay-on-hands", "label": "Lay On Hands (HP pool)", "max": { "level": 5 }, "recharge": "long" }] },
+		{ "id": "paladin.defense", "classId": "paladin", "from": 2, "label": "Fighting Style: Defense", "effects": [{ "type": "ac-bonus", "value": 1, "requiresArmor": true, "requiresChoice": { "id": "paladin.fighting-style", "value": "defense" } }] },
+		{ "id": "paladin.smite", "classId": "paladin", "from": 2, "label": "Paladin's Smite", "effects": [{ "type": "resource", "id": "paladins-smite", "label": "Divine Smite (free cast)", "max": 1, "recharge": "long" }] },
+		{ "id": "paladin.channel-divinity", "classId": "paladin", "from": 3, "label": "Channel Divinity", "effects": [{ "type": "resource", "id": "channel-divinity", "label": "Channel Divinity", "max": { "steps": [[3, 2], [11, 3]] }, "recharge": "long", "shortRegain": "one" }] },
+		{ "id": "paladin.extra-attack", "classId": "paladin", "from": 5, "label": "Extra Attack", "effects": [{ "type": "attack-count", "value": 2 }] },
+		{ "id": "paladin.faithful-steed", "classId": "paladin", "from": 5, "label": "Faithful Steed", "effects": [{ "type": "resource", "id": "faithful-steed", "label": "Find Steed (free cast)", "max": 1, "recharge": "long" }] },
+		{ "id": "paladin.aura-of-protection", "classId": "paladin", "from": 6, "label": "Aura of Protection", "effects": [{ "type": "save-bonus", "saves": "all", "value": { "mod": "cha", "min": 1 } }] },
+		{ "id": "paladin.radiant-strikes", "classId": "paladin", "from": 11, "label": "Radiant Strikes", "effects": [{ "type": "rider", "label": "Radiant Strikes", "text": "Melee weapon or Unarmed Strike hits deal an extra 1d8 Radiant damage." }] },
+
+		{ "id": "ranger.favored-enemy", "classId": "ranger", "from": 1, "label": "Favored Enemy", "effects": [{ "type": "resource", "id": "favored-enemy", "label": "Favored Enemy (Hunter's Mark free casts)", "max": { "steps": [[1, 2], [5, 3], [9, 4], [13, 5], [17, 6]] }, "recharge": "long", "shortRegain": "none" }] },
+		{ "id": "ranger.defense", "classId": "ranger", "from": 2, "label": "Fighting Style: Defense", "effects": [{ "type": "ac-bonus", "value": 1, "requiresArmor": true, "requiresChoice": { "id": "ranger.fighting-style", "value": "defense" } }] },
+		{ "id": "ranger.extra-attack", "classId": "ranger", "from": 5, "label": "Extra Attack", "effects": [{ "type": "attack-count", "value": 2 }] },
+		{ "id": "ranger.roving", "classId": "ranger", "from": 6, "label": "Roving", "effects": [{ "type": "speed", "value": 10, "notHeavy": true }, { "type": "note", "text": "Roving: Climb and Swim Speeds equal to your Speed." }] },
+		{ "id": "ranger.tireless", "classId": "ranger", "from": 10, "label": "Tireless", "effects": [{ "type": "resource", "id": "tireless", "label": "Tireless (Temp HP)", "max": { "mod": "wis", "min": 1 }, "recharge": "long" }] },
+		{ "id": "ranger.natures-veil", "classId": "ranger", "from": 14, "label": "Nature's Veil", "effects": [{ "type": "resource", "id": "natures-veil", "label": "Nature's Veil", "max": { "mod": "wis", "min": 1 }, "recharge": "long" }] },
+		{ "id": "ranger.foe-slayer", "classId": "ranger", "from": 20, "label": "Foe Slayer", "effects": [{ "type": "rider", "label": "Foe Slayer", "text": "Hunter's Mark damage die is a d10 instead of a d6." }] },
+
+		{ "id": "rogue.sneak-attack", "classId": "rogue", "from": 1, "label": "Sneak Attack", "effects": [
+			{ "type": "die", "id": "sneak-attack", "label": "Sneak Attack", "value": { "perLevel": 0.5, "die": "d6" } },
+			{ "type": "rider", "label": "Sneak Attack", "text": "Once per turn with Advantage (or an adjacent ally): +{sneak-attack} damage with a Finesse or Ranged weapon." }
+		] },
+		{ "id": "rogue.reliable-talent", "classId": "rogue", "from": 7, "label": "Reliable Talent", "effects": [{ "type": "skill-floor", "value": 10 }, { "type": "note", "text": "Reliable Talent: a d20 roll of 9 or lower counts as 10 on ability checks with proficient skills or tools." }] },
+		{ "id": "rogue.slippery-mind", "classId": "rogue", "from": 15, "label": "Slippery Mind", "effects": [{ "type": "save-prof", "saves": ["wis", "cha"] }] },
+		{ "id": "rogue.stroke-of-luck", "classId": "rogue", "from": 20, "label": "Stroke of Luck", "effects": [{ "type": "resource", "id": "stroke-of-luck", "label": "Stroke of Luck", "max": 1, "recharge": "short" }] },
+
+		{ "id": "sorcerer.innate-sorcery", "classId": "sorcerer", "from": 1, "label": "Innate Sorcery", "effects": [{ "type": "resource", "id": "innate-sorcery", "label": "Innate Sorcery", "max": 2, "recharge": "long" }] },
+		{ "id": "sorcerer.font-of-magic", "classId": "sorcerer", "from": 2, "label": "Font of Magic", "effects": [{ "type": "resource", "id": "sorcery-points", "label": "Sorcery Points", "max": { "level": 1 }, "recharge": "long" }] },
+		{ "id": "sorcerer.sorcerous-restoration", "classId": "sorcerer", "from": 5, "label": "Sorcerous Restoration", "effects": [{ "type": "resource", "id": "sorcerous-restoration", "label": "Sorcerous Restoration", "max": 1, "recharge": "long" }] },
+		{ "id": "sorcerer.draconic-resilience", "classId": "sorcerer", "subclassId": "phb2024-sorcerer-draconic-sorcery", "from": 3, "label": "Draconic Resilience", "verified": false, "effects": [
+			{ "type": "hp-flat", "value": { "level": 1 } },
+			{ "type": "ac-formula", "base": 10, "add": ["dex", "cha"], "noArmor": true, "noShield": false }
+		] },
+
+		{ "id": "warlock.magical-cunning", "classId": "warlock", "from": 2, "label": "Magical Cunning", "effects": [{ "type": "resource", "id": "magical-cunning", "label": "Magical Cunning", "max": 1, "recharge": "long" }] },
+		{ "id": "warlock.contact-patron", "classId": "warlock", "from": 9, "label": "Contact Patron", "effects": [{ "type": "resource", "id": "contact-patron", "label": "Contact Patron (free cast)", "max": 1, "recharge": "long" }] },
+		{ "id": "warlock.arcanum-6", "classId": "warlock", "from": 11, "label": "Mystic Arcanum (6th)", "effects": [{ "type": "resource", "id": "arcanum-6", "label": "Mystic Arcanum (level 6)", "max": 1, "recharge": "long" }] },
+		{ "id": "warlock.arcanum-7", "classId": "warlock", "from": 13, "label": "Mystic Arcanum (7th)", "effects": [{ "type": "resource", "id": "arcanum-7", "label": "Mystic Arcanum (level 7)", "max": 1, "recharge": "long" }] },
+		{ "id": "warlock.arcanum-8", "classId": "warlock", "from": 15, "label": "Mystic Arcanum (8th)", "effects": [{ "type": "resource", "id": "arcanum-8", "label": "Mystic Arcanum (level 8)", "max": 1, "recharge": "long" }] },
+		{ "id": "warlock.arcanum-9", "classId": "warlock", "from": 17, "label": "Mystic Arcanum (9th)", "effects": [{ "type": "resource", "id": "arcanum-9", "label": "Mystic Arcanum (level 9)", "max": 1, "recharge": "long" }] },
+
+		{ "id": "wizard.arcane-recovery", "classId": "wizard", "from": 1, "label": "Arcane Recovery", "effects": [{ "type": "resource", "id": "arcane-recovery", "label": "Arcane Recovery", "max": 1, "recharge": "long" }] },
+		{ "id": "wizard.signature-spells", "classId": "wizard", "from": 20, "label": "Signature Spells", "effects": [{ "type": "resource", "id": "signature-spells", "label": "Signature Spells (free casts)", "max": 2, "recharge": "short" }] },
+
+		{ "id": "artificer.magical-tinkering", "classId": "artificer", "from": 1, "label": "Magical Tinkering", "verified": false, "effects": [{ "type": "resource", "id": "magical-tinkering", "label": "Magical Tinkering", "max": { "mod": "int", "min": 1 }, "recharge": "long" }] },
+		{ "id": "artificer.flash-of-genius", "classId": "artificer", "from": 7, "label": "Flash of Genius", "verified": false, "effects": [{ "type": "resource", "id": "flash-of-genius", "label": "Flash of Genius", "max": { "mod": "int", "min": 1 }, "recharge": "long" }] },
+		{ "id": "artificer.spell-storing-item", "classId": "artificer", "from": 11, "label": "Spell-Storing Item", "verified": false, "effects": [{ "type": "resource", "id": "spell-storing-item", "label": "Spell-Storing Item", "max": { "mod": "int", "min": 1, "mult": 2 }, "recharge": "long" }] }
+	]
+}

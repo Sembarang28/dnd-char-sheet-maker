@@ -1,0 +1,3623 @@
+{
+	"ruleset": "2024",
+	"source": "XPHB",
+	"note": "Creation-time class choices as data (see data/RULES-DSL.md). Normalized from data/phb2024/class-features/*.json",
+	"choices": [
+		{
+			"id": "cleric.divine-order",
+			"classId": "cleric",
+			"level": 1,
+			"label": "Divine Order",
+			"kind": "option",
+			"options": [
+				{
+					"id": "protector",
+					"label": "Protector",
+					"note": "Martial weapons and Heavy armor training",
+					"effects": [
+						{
+							"type": "proficiency",
+							"kind": "weapon",
+							"value": "Martial weapons"
+						},
+						{
+							"type": "proficiency",
+							"kind": "armor",
+							"value": "Heavy armor"
+						}
+					]
+				},
+				{
+					"id": "thaumaturge",
+					"label": "Thaumaturge",
+					"note": "One extra Cleric cantrip; bonus to Arcana and Religion checks",
+					"effects": [
+						{
+							"type": "extra-cantrips",
+							"list": "cleric",
+							"count": 1
+						},
+						{
+							"type": "note",
+							"text": "Thaumaturge: + Wisdom modifier (min +1) to Arcana and Religion checks"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "druid.primal-order",
+			"classId": "druid",
+			"level": 1,
+			"label": "Primal Order",
+			"kind": "option",
+			"options": [
+				{
+					"id": "magician",
+					"label": "Magician",
+					"note": "One extra Druid cantrip; bonus to Arcana and Nature checks",
+					"effects": [
+						{
+							"type": "extra-cantrips",
+							"list": "druid",
+							"count": 1
+						},
+						{
+							"type": "note",
+							"text": "Magician: + Wisdom modifier (min +1) to Arcana and Nature checks"
+						}
+					]
+				},
+				{
+					"id": "warden",
+					"label": "Warden",
+					"note": "Martial weapons and Medium armor training",
+					"effects": [
+						{
+							"type": "proficiency",
+							"kind": "weapon",
+							"value": "Martial weapons"
+						},
+						{
+							"type": "proficiency",
+							"kind": "armor",
+							"value": "Medium armor"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "paladin.fighting-style",
+			"classId": "paladin",
+			"level": 2,
+			"label": "Fighting Style",
+			"kind": "option",
+			"fromFeats": "fighting-style",
+			"extraOptions": [
+				{
+					"id": "blessed-warrior",
+					"label": "Blessed Warrior",
+					"note": "Two Cleric cantrips that count as Paladin spells (Charisma); swap one when you gain a Paladin level",
+					"effects": [
+						{
+							"type": "choose-spells",
+							"list": "cleric",
+							"level": 0,
+							"count": 2,
+							"countsAs": "paladin",
+							"swap": "on-level-up"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "ranger.fighting-style",
+			"classId": "ranger",
+			"level": 2,
+			"label": "Fighting Style",
+			"kind": "option",
+			"fromFeats": "fighting-style",
+			"extraOptions": [
+				{
+					"id": "druidic-warrior",
+					"label": "Druidic Warrior",
+					"note": "Two Druid cantrips that count as Ranger spells (Wisdom); swap one when you gain a Ranger level",
+					"effects": [
+						{
+							"type": "choose-spells",
+							"list": "druid",
+							"level": 0,
+							"count": 2,
+							"countsAs": "ranger",
+							"swap": "on-level-up"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "fighter.fighting-style",
+			"classId": "fighter",
+			"level": 1,
+			"label": "Fighting Style",
+			"kind": "option",
+			"fromFeats": "fighting-style"
+		},
+		{
+			"id": "rogue.expertise-1",
+			"classId": "rogue",
+			"level": 1,
+			"label": "Expertise",
+			"kind": "expertise",
+			"pick": 2
+		},
+		{
+			"id": "rogue.expertise-6",
+			"classId": "rogue",
+			"level": 6,
+			"label": "Expertise (level 6)",
+			"kind": "expertise",
+			"pick": 2
+		},
+		{
+			"id": "bard.expertise-2",
+			"classId": "bard",
+			"level": 2,
+			"label": "Expertise",
+			"kind": "expertise",
+			"pick": 2
+		},
+		{
+			"id": "bard.expertise-9",
+			"classId": "bard",
+			"level": 9,
+			"label": "Expertise (level 9)",
+			"kind": "expertise",
+			"pick": 2
+		},
+		{
+			"id": "ranger.deft-explorer",
+			"classId": "ranger",
+			"level": 2,
+			"label": "Deft Explorer (Expertise)",
+			"kind": "expertise",
+			"pick": 1
+		},
+		{
+			"id": "ranger.expertise-9",
+			"classId": "ranger",
+			"level": 9,
+			"label": "Expertise (level 9)",
+			"kind": "expertise",
+			"pick": 2
+		},
+		{
+			"id": "wizard.scholar",
+			"classId": "wizard",
+			"level": 2,
+			"label": "Scholar (Expertise)",
+			"kind": "expertise",
+			"pick": 1,
+			"only": [
+				"arcana",
+				"history",
+				"investigation",
+				"medicine",
+				"nature",
+				"religion"
+			]
+		},
+		{
+			"id": "elf.lineage",
+			"speciesId": "elf",
+			"level": 1,
+			"label": "Elven Lineage",
+			"kind": "option",
+			"options": [
+				{
+					"id": "drow",
+					"label": "Drow",
+					"note": "Darkvision 120 ft; Dancing Lights; Faerie Fire (level 3); Darkness (level 5)",
+					"effects": [
+						{
+							"type": "stat",
+							"target": "darkvision",
+							"value": 120
+						},
+						{
+							"type": "grant-spells",
+							"ability": "choice:elf.ability",
+							"spells": [
+								{
+									"name": "Dancing Lights",
+									"level": 0,
+									"from": 1
+								},
+								{
+									"name": "Faerie Fire",
+									"level": 1,
+									"from": 3
+								},
+								{
+									"name": "Darkness",
+									"level": 2,
+									"from": 5
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "high-elf",
+					"label": "High Elf",
+					"note": "Prestidigitation (swap for a Wizard cantrip after a Long Rest); Detect Magic (3); Misty Step (5)",
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "choice:elf.ability",
+							"spells": [
+								{
+									"name": "Prestidigitation",
+									"level": 0,
+									"from": 1
+								},
+								{
+									"name": "Detect Magic",
+									"level": 1,
+									"from": 3
+								},
+								{
+									"name": "Misty Step",
+									"level": 2,
+									"from": 5
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "wood-elf",
+					"label": "Wood Elf",
+					"note": "Speed 35 ft; Druidcraft; Longstrider (3); Pass without Trace (5)",
+					"effects": [
+						{
+							"type": "stat",
+							"target": "speed",
+							"value": 35
+						},
+						{
+							"type": "grant-spells",
+							"ability": "choice:elf.ability",
+							"spells": [
+								{
+									"name": "Druidcraft",
+									"level": 0,
+									"from": 1
+								},
+								{
+									"name": "Longstrider",
+									"level": 1,
+									"from": 3
+								},
+								{
+									"name": "Pass without Trace",
+									"level": 2,
+									"from": 5
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "elf.ability",
+			"speciesId": "elf",
+			"level": 1,
+			"label": "Spellcasting ability (lineage spells)",
+			"kind": "option",
+			"options": [
+				{
+					"id": "int",
+					"label": "Intelligence"
+				},
+				{
+					"id": "wis",
+					"label": "Wisdom"
+				},
+				{
+					"id": "cha",
+					"label": "Charisma"
+				}
+			]
+		},
+		{
+			"id": "elf.keen-senses",
+			"speciesId": "elf",
+			"level": 1,
+			"label": "Keen Senses (skill)",
+			"kind": "skill",
+			"pick": 1,
+			"options": [
+				"insight",
+				"perception",
+				"survival"
+			]
+		},
+		{
+			"id": "gnome.lineage",
+			"speciesId": "gnome",
+			"level": 1,
+			"label": "Gnomish Lineage",
+			"kind": "option",
+			"options": [
+				{
+					"id": "forest-gnome",
+					"label": "Forest Gnome",
+					"note": "Minor Illusion; Speak with Animals always prepared (free uses = Proficiency Bonus per Long Rest)",
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "choice:gnome.ability",
+							"spells": [
+								{
+									"name": "Minor Illusion",
+									"level": 0,
+									"from": 1
+								},
+								{
+									"name": "Speak with Animals",
+									"level": 1,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "rock-gnome",
+					"label": "Rock Gnome",
+					"note": "Mending and Prestidigitation; create Tiny clockwork devices",
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "choice:gnome.ability",
+							"spells": [
+								{
+									"name": "Mending",
+									"level": 0,
+									"from": 1
+								},
+								{
+									"name": "Prestidigitation",
+									"level": 0,
+									"from": 1
+								}
+							]
+						},
+						{
+							"type": "note",
+							"text": "Rock Gnome: spend 10 minutes casting Prestidigitation to create a Tiny clockwork device (AC 5, 1 HP)"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "gnome.ability",
+			"speciesId": "gnome",
+			"level": 1,
+			"label": "Spellcasting ability (lineage spells)",
+			"kind": "option",
+			"options": [
+				{
+					"id": "int",
+					"label": "Intelligence"
+				},
+				{
+					"id": "wis",
+					"label": "Wisdom"
+				},
+				{
+					"id": "cha",
+					"label": "Charisma"
+				}
+			]
+		},
+		{
+			"id": "tiefling.legacy",
+			"speciesId": "tiefling",
+			"level": 1,
+			"label": "Fiendish Legacy",
+			"kind": "option",
+			"options": [
+				{
+					"id": "abyssal",
+					"label": "Abyssal",
+					"note": "Poison resistance; Poison Spray; Ray of Sickness (3); Hold Person (5)",
+					"effects": [
+						{
+							"type": "resistance",
+							"value": "Poison"
+						},
+						{
+							"type": "grant-spells",
+							"ability": "choice:tiefling.ability",
+							"spells": [
+								{
+									"name": "Poison Spray",
+									"level": 0,
+									"from": 1
+								},
+								{
+									"name": "Ray of Sickness",
+									"level": 1,
+									"from": 3
+								},
+								{
+									"name": "Hold Person",
+									"level": 2,
+									"from": 5
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "chthonic",
+					"label": "Chthonic",
+					"note": "Necrotic resistance; Chill Touch; False Life (3); Ray of Enfeeblement (5)",
+					"effects": [
+						{
+							"type": "resistance",
+							"value": "Necrotic"
+						},
+						{
+							"type": "grant-spells",
+							"ability": "choice:tiefling.ability",
+							"spells": [
+								{
+									"name": "Chill Touch",
+									"level": 0,
+									"from": 1
+								},
+								{
+									"name": "False Life",
+									"level": 1,
+									"from": 3
+								},
+								{
+									"name": "Ray of Enfeeblement",
+									"level": 2,
+									"from": 5
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "infernal",
+					"label": "Infernal",
+					"note": "Fire resistance; Fire Bolt; Hellish Rebuke (3); Darkness (5)",
+					"effects": [
+						{
+							"type": "resistance",
+							"value": "Fire"
+						},
+						{
+							"type": "grant-spells",
+							"ability": "choice:tiefling.ability",
+							"spells": [
+								{
+									"name": "Fire Bolt",
+									"level": 0,
+									"from": 1
+								},
+								{
+									"name": "Hellish Rebuke",
+									"level": 1,
+									"from": 3
+								},
+								{
+									"name": "Darkness",
+									"level": 2,
+									"from": 5
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "tiefling.ability",
+			"speciesId": "tiefling",
+			"level": 1,
+			"label": "Spellcasting ability (lineage spells)",
+			"kind": "option",
+			"options": [
+				{
+					"id": "int",
+					"label": "Intelligence"
+				},
+				{
+					"id": "wis",
+					"label": "Wisdom"
+				},
+				{
+					"id": "cha",
+					"label": "Charisma"
+				}
+			]
+		},
+		{
+			"id": "tiefling.size",
+			"speciesId": "tiefling",
+			"level": 1,
+			"label": "Size",
+			"kind": "option",
+			"options": [
+				{
+					"id": "medium",
+					"label": "Medium"
+				},
+				{
+					"id": "small",
+					"label": "Small"
+				}
+			]
+		},
+		{
+			"id": "aasimar.size",
+			"speciesId": "aasimar",
+			"level": 1,
+			"label": "Size",
+			"kind": "option",
+			"options": [
+				{
+					"id": "medium",
+					"label": "Medium"
+				},
+				{
+					"id": "small",
+					"label": "Small"
+				}
+			]
+		},
+		{
+			"id": "aasimar.revelation",
+			"speciesId": "aasimar",
+			"level": 3,
+			"label": "Celestial Revelation",
+			"kind": "option",
+			"options": [
+				{
+					"id": "heavenly-wings",
+					"label": "Heavenly Wings",
+					"note": "Fly Speed equal to your Speed while transformed; extra Radiant damage = Proficiency Bonus once per turn",
+					"effects": [
+						{
+							"type": "note",
+							"text": "Celestial Revelation: Heavenly Wings (Fly Speed = Speed, +PB Radiant once per turn; 1 minute, once per Long Rest)"
+						}
+					]
+				},
+				{
+					"id": "inner-radiance",
+					"label": "Inner Radiance",
+					"note": "Bright light 10 ft; nearby creatures take Radiant damage = Proficiency Bonus each turn; extra Radiant once per turn",
+					"effects": [
+						{
+							"type": "note",
+							"text": "Celestial Revelation: Inner Radiance (10 ft light, +PB Radiant to creatures within 10 ft, +PB Radiant once per turn)"
+						}
+					]
+				},
+				{
+					"id": "necrotic-shroud",
+					"label": "Necrotic Shroud",
+					"note": "Frighten nearby non-allies (Cha save); extra Necrotic damage = Proficiency Bonus once per turn",
+					"effects": [
+						{
+							"type": "note",
+							"text": "Celestial Revelation: Necrotic Shroud (Frightened on failed Cha save, +PB Necrotic once per turn)"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "dragonborn.ancestry",
+			"speciesId": "dragonborn",
+			"level": 1,
+			"label": "Draconic Ancestry",
+			"kind": "option",
+			"options": [
+				{
+					"id": "black",
+					"label": "Black Dragon",
+					"note": "Breath Weapon and Damage Resistance: Acid",
+					"effects": [
+						{
+							"type": "resistance",
+							"value": "Acid"
+						},
+						{
+							"type": "note",
+							"text": "Breath Weapon uses Acid damage (Black ancestry)"
+						}
+					]
+				},
+				{
+					"id": "blue",
+					"label": "Blue Dragon",
+					"note": "Breath Weapon and Damage Resistance: Lightning",
+					"effects": [
+						{
+							"type": "resistance",
+							"value": "Lightning"
+						},
+						{
+							"type": "note",
+							"text": "Breath Weapon uses Lightning damage (Blue ancestry)"
+						}
+					]
+				},
+				{
+					"id": "brass",
+					"label": "Brass Dragon",
+					"note": "Breath Weapon and Damage Resistance: Fire",
+					"effects": [
+						{
+							"type": "resistance",
+							"value": "Fire"
+						},
+						{
+							"type": "note",
+							"text": "Breath Weapon uses Fire damage (Brass ancestry)"
+						}
+					]
+				},
+				{
+					"id": "bronze",
+					"label": "Bronze Dragon",
+					"note": "Breath Weapon and Damage Resistance: Lightning",
+					"effects": [
+						{
+							"type": "resistance",
+							"value": "Lightning"
+						},
+						{
+							"type": "note",
+							"text": "Breath Weapon uses Lightning damage (Bronze ancestry)"
+						}
+					]
+				},
+				{
+					"id": "copper",
+					"label": "Copper Dragon",
+					"note": "Breath Weapon and Damage Resistance: Acid",
+					"effects": [
+						{
+							"type": "resistance",
+							"value": "Acid"
+						},
+						{
+							"type": "note",
+							"text": "Breath Weapon uses Acid damage (Copper ancestry)"
+						}
+					]
+				},
+				{
+					"id": "gold",
+					"label": "Gold Dragon",
+					"note": "Breath Weapon and Damage Resistance: Fire",
+					"effects": [
+						{
+							"type": "resistance",
+							"value": "Fire"
+						},
+						{
+							"type": "note",
+							"text": "Breath Weapon uses Fire damage (Gold ancestry)"
+						}
+					]
+				},
+				{
+					"id": "green",
+					"label": "Green Dragon",
+					"note": "Breath Weapon and Damage Resistance: Poison",
+					"effects": [
+						{
+							"type": "resistance",
+							"value": "Poison"
+						},
+						{
+							"type": "note",
+							"text": "Breath Weapon uses Poison damage (Green ancestry)"
+						}
+					]
+				},
+				{
+					"id": "red",
+					"label": "Red Dragon",
+					"note": "Breath Weapon and Damage Resistance: Fire",
+					"effects": [
+						{
+							"type": "resistance",
+							"value": "Fire"
+						},
+						{
+							"type": "note",
+							"text": "Breath Weapon uses Fire damage (Red ancestry)"
+						}
+					]
+				},
+				{
+					"id": "silver",
+					"label": "Silver Dragon",
+					"note": "Breath Weapon and Damage Resistance: Cold",
+					"effects": [
+						{
+							"type": "resistance",
+							"value": "Cold"
+						},
+						{
+							"type": "note",
+							"text": "Breath Weapon uses Cold damage (Silver ancestry)"
+						}
+					]
+				},
+				{
+					"id": "white",
+					"label": "White Dragon",
+					"note": "Breath Weapon and Damage Resistance: Cold",
+					"effects": [
+						{
+							"type": "resistance",
+							"value": "Cold"
+						},
+						{
+							"type": "note",
+							"text": "Breath Weapon uses Cold damage (White ancestry)"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "goliath.ancestry",
+			"speciesId": "goliath",
+			"level": 1,
+			"label": "Giant Ancestry",
+			"kind": "option",
+			"options": [
+				{
+					"id": "clouds-jaunt",
+					"label": "Cloud's Jaunt (Cloud Giant)",
+					"note": "Bonus Action: teleport up to 30 ft",
+					"effects": [
+						{
+							"type": "note",
+							"text": "Giant Ancestry: Cloud's Jaunt (teleport 30 ft as a Bonus Action; PB uses per Long Rest)"
+						}
+					]
+				},
+				{
+					"id": "fires-burn",
+					"label": "Fire's Burn (Fire Giant)",
+					"note": "On hit: +1d10 Fire damage",
+					"effects": [
+						{
+							"type": "note",
+							"text": "Giant Ancestry: Fire's Burn (+1d10 Fire on hit; PB uses per Long Rest)"
+						}
+					]
+				},
+				{
+					"id": "frosts-chill",
+					"label": "Frost's Chill (Frost Giant)",
+					"note": "On hit: +1d6 Cold damage and target Speed −10 ft",
+					"effects": [
+						{
+							"type": "note",
+							"text": "Giant Ancestry: Frost's Chill (+1d6 Cold and −10 ft Speed on hit; PB uses per Long Rest)"
+						}
+					]
+				},
+				{
+					"id": "hills-tumble",
+					"label": "Hill's Tumble (Hill Giant)",
+					"note": "On hit vs Large or smaller: target is Prone",
+					"effects": [
+						{
+							"type": "note",
+							"text": "Giant Ancestry: Hill's Tumble (Prone vs Large or smaller on hit; PB uses per Long Rest)"
+						}
+					]
+				},
+				{
+					"id": "stones-endurance",
+					"label": "Stone's Endurance (Stone Giant)",
+					"note": "Reaction: reduce damage by 1d12 + Con modifier",
+					"effects": [
+						{
+							"type": "note",
+							"text": "Giant Ancestry: Stone's Endurance (reaction: reduce damage by 1d12 + Con; PB uses per Long Rest)"
+						}
+					]
+				},
+				{
+					"id": "storms-thunder",
+					"label": "Storm's Thunder (Storm Giant)",
+					"note": "Reaction: 1d8 Thunder damage to an attacker within 60 ft",
+					"effects": [
+						{
+							"type": "note",
+							"text": "Giant Ancestry: Storm's Thunder (reaction: 1d8 Thunder to a creature within 60 ft; PB uses per Long Rest)"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "human.skillful",
+			"speciesId": "human",
+			"level": 1,
+			"label": "Skillful (skill)",
+			"kind": "skill",
+			"pick": 1
+		},
+		{
+			"id": "human.versatile",
+			"speciesId": "human",
+			"level": 1,
+			"label": "Versatile (Origin feat)",
+			"kind": "option",
+			"fromFeats": "origin"
+		},
+		{
+			"id": "human.size",
+			"speciesId": "human",
+			"level": 1,
+			"label": "Size",
+			"kind": "option",
+			"options": [
+				{
+					"id": "medium",
+					"label": "Medium"
+				},
+				{
+					"id": "small",
+					"label": "Small"
+				}
+			]
+		},
+		{
+			"id": "barbarian.weapon-mastery",
+			"classId": "barbarian",
+			"level": 1,
+			"label": "Weapon Mastery",
+			"kind": "multi",
+			"weapons": true,
+			"pickByLevel": [
+				2,
+				2,
+				2,
+				3,
+				3,
+				3,
+				3,
+				3,
+				3,
+				4,
+				4,
+				4,
+				4,
+				4,
+				4,
+				4,
+				4,
+				4,
+				4,
+				4
+			],
+			"options": [
+				{
+					"id": "club",
+					"label": "Club",
+					"mastery": "Slow",
+					"note": "Simple melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "dagger",
+					"label": "Dagger",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "greatclub",
+					"label": "Greatclub",
+					"mastery": "Push",
+					"note": "Simple melee; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "handaxe",
+					"label": "Handaxe",
+					"mastery": "Vex",
+					"note": "Simple melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "javelin",
+					"label": "Javelin",
+					"mastery": "Slow",
+					"note": "Simple melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "light-hammer",
+					"label": "Light Hammer",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "mace",
+					"label": "Mace",
+					"mastery": "Sap",
+					"note": "Simple melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "quarterstaff",
+					"label": "Quarterstaff",
+					"mastery": "Topple",
+					"note": "Simple melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "sickle",
+					"label": "Sickle",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "spear",
+					"label": "Spear",
+					"mastery": "Sap",
+					"note": "Simple melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "battleaxe",
+					"label": "Battleaxe",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "flail",
+					"label": "Flail",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "glaive",
+					"label": "Glaive",
+					"mastery": "Graze",
+					"note": "Martial melee; Graze: On a miss, still deal damage equal to your ability modifier."
+				},
+				{
+					"id": "greataxe",
+					"label": "Greataxe",
+					"mastery": "Cleave",
+					"note": "Martial melee; Cleave: On a melee hit, make a melee attack against a second creature next to the first (once per turn, no ability mod to damage)."
+				},
+				{
+					"id": "greatsword",
+					"label": "Greatsword",
+					"mastery": "Graze",
+					"note": "Martial melee; Graze: On a miss, still deal damage equal to your ability modifier."
+				},
+				{
+					"id": "halberd",
+					"label": "Halberd",
+					"mastery": "Cleave",
+					"note": "Martial melee; Cleave: On a melee hit, make a melee attack against a second creature next to the first (once per turn, no ability mod to damage)."
+				},
+				{
+					"id": "lance",
+					"label": "Lance",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "longsword",
+					"label": "Longsword",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "maul",
+					"label": "Maul",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "morningstar",
+					"label": "Morningstar",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "pike",
+					"label": "Pike",
+					"mastery": "Push",
+					"note": "Martial melee; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "rapier",
+					"label": "Rapier",
+					"mastery": "Vex",
+					"note": "Martial melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "scimitar",
+					"label": "Scimitar",
+					"mastery": "Nick",
+					"note": "Martial melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "shortsword",
+					"label": "Shortsword",
+					"mastery": "Vex",
+					"note": "Martial melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "trident",
+					"label": "Trident",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "warhammer",
+					"label": "Warhammer",
+					"mastery": "Push",
+					"note": "Martial melee; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "war-pick",
+					"label": "War Pick",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "whip",
+					"label": "Whip",
+					"mastery": "Slow",
+					"note": "Martial melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				}
+			],
+			"prefer": [
+				"greatsword",
+				"greataxe",
+				"longsword",
+				"longbow",
+				"rapier",
+				"shortsword",
+				"scimitar",
+				"handaxe",
+				"dagger",
+				"shortbow",
+				"javelin",
+				"warhammer",
+				"halberd",
+				"glaive",
+				"maul"
+			]
+		},
+		{
+			"id": "fighter.weapon-mastery",
+			"classId": "fighter",
+			"level": 1,
+			"label": "Weapon Mastery",
+			"kind": "multi",
+			"weapons": true,
+			"pickByLevel": [
+				3,
+				3,
+				3,
+				4,
+				4,
+				4,
+				4,
+				4,
+				4,
+				5,
+				5,
+				5,
+				5,
+				5,
+				5,
+				6,
+				6,
+				6,
+				6,
+				6
+			],
+			"options": [
+				{
+					"id": "club",
+					"label": "Club",
+					"mastery": "Slow",
+					"note": "Simple melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "dagger",
+					"label": "Dagger",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "greatclub",
+					"label": "Greatclub",
+					"mastery": "Push",
+					"note": "Simple melee; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "handaxe",
+					"label": "Handaxe",
+					"mastery": "Vex",
+					"note": "Simple melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "javelin",
+					"label": "Javelin",
+					"mastery": "Slow",
+					"note": "Simple melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "light-hammer",
+					"label": "Light Hammer",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "mace",
+					"label": "Mace",
+					"mastery": "Sap",
+					"note": "Simple melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "quarterstaff",
+					"label": "Quarterstaff",
+					"mastery": "Topple",
+					"note": "Simple melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "sickle",
+					"label": "Sickle",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "spear",
+					"label": "Spear",
+					"mastery": "Sap",
+					"note": "Simple melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "dart",
+					"label": "Dart",
+					"mastery": "Vex",
+					"note": "Simple ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "light-crossbow",
+					"label": "Light Crossbow",
+					"mastery": "Slow",
+					"note": "Simple ranged; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "shortbow",
+					"label": "Shortbow",
+					"mastery": "Vex",
+					"note": "Simple ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "sling",
+					"label": "Sling",
+					"mastery": "Slow",
+					"note": "Simple ranged; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "battleaxe",
+					"label": "Battleaxe",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "flail",
+					"label": "Flail",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "glaive",
+					"label": "Glaive",
+					"mastery": "Graze",
+					"note": "Martial melee; Graze: On a miss, still deal damage equal to your ability modifier."
+				},
+				{
+					"id": "greataxe",
+					"label": "Greataxe",
+					"mastery": "Cleave",
+					"note": "Martial melee; Cleave: On a melee hit, make a melee attack against a second creature next to the first (once per turn, no ability mod to damage)."
+				},
+				{
+					"id": "greatsword",
+					"label": "Greatsword",
+					"mastery": "Graze",
+					"note": "Martial melee; Graze: On a miss, still deal damage equal to your ability modifier."
+				},
+				{
+					"id": "halberd",
+					"label": "Halberd",
+					"mastery": "Cleave",
+					"note": "Martial melee; Cleave: On a melee hit, make a melee attack against a second creature next to the first (once per turn, no ability mod to damage)."
+				},
+				{
+					"id": "lance",
+					"label": "Lance",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "longsword",
+					"label": "Longsword",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "maul",
+					"label": "Maul",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "morningstar",
+					"label": "Morningstar",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "pike",
+					"label": "Pike",
+					"mastery": "Push",
+					"note": "Martial melee; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "rapier",
+					"label": "Rapier",
+					"mastery": "Vex",
+					"note": "Martial melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "scimitar",
+					"label": "Scimitar",
+					"mastery": "Nick",
+					"note": "Martial melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "shortsword",
+					"label": "Shortsword",
+					"mastery": "Vex",
+					"note": "Martial melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "trident",
+					"label": "Trident",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "warhammer",
+					"label": "Warhammer",
+					"mastery": "Push",
+					"note": "Martial melee; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "war-pick",
+					"label": "War Pick",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "whip",
+					"label": "Whip",
+					"mastery": "Slow",
+					"note": "Martial melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "blowgun",
+					"label": "Blowgun",
+					"mastery": "Vex",
+					"note": "Martial ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "hand-crossbow",
+					"label": "Hand Crossbow",
+					"mastery": "Vex",
+					"note": "Martial ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "heavy-crossbow",
+					"label": "Heavy Crossbow",
+					"mastery": "Push",
+					"note": "Martial ranged; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "longbow",
+					"label": "Longbow",
+					"mastery": "Slow",
+					"note": "Martial ranged; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				}
+			],
+			"prefer": [
+				"greatsword",
+				"greataxe",
+				"longsword",
+				"longbow",
+				"rapier",
+				"shortsword",
+				"scimitar",
+				"handaxe",
+				"dagger",
+				"shortbow",
+				"javelin",
+				"warhammer",
+				"halberd",
+				"glaive",
+				"maul"
+			]
+		},
+		{
+			"id": "paladin.weapon-mastery",
+			"classId": "paladin",
+			"level": 1,
+			"label": "Weapon Mastery",
+			"kind": "multi",
+			"weapons": true,
+			"pickByLevel": [
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2
+			],
+			"options": [
+				{
+					"id": "club",
+					"label": "Club",
+					"mastery": "Slow",
+					"note": "Simple melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "dagger",
+					"label": "Dagger",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "greatclub",
+					"label": "Greatclub",
+					"mastery": "Push",
+					"note": "Simple melee; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "handaxe",
+					"label": "Handaxe",
+					"mastery": "Vex",
+					"note": "Simple melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "javelin",
+					"label": "Javelin",
+					"mastery": "Slow",
+					"note": "Simple melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "light-hammer",
+					"label": "Light Hammer",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "mace",
+					"label": "Mace",
+					"mastery": "Sap",
+					"note": "Simple melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "quarterstaff",
+					"label": "Quarterstaff",
+					"mastery": "Topple",
+					"note": "Simple melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "sickle",
+					"label": "Sickle",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "spear",
+					"label": "Spear",
+					"mastery": "Sap",
+					"note": "Simple melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "dart",
+					"label": "Dart",
+					"mastery": "Vex",
+					"note": "Simple ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "light-crossbow",
+					"label": "Light Crossbow",
+					"mastery": "Slow",
+					"note": "Simple ranged; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "shortbow",
+					"label": "Shortbow",
+					"mastery": "Vex",
+					"note": "Simple ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "sling",
+					"label": "Sling",
+					"mastery": "Slow",
+					"note": "Simple ranged; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "battleaxe",
+					"label": "Battleaxe",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "flail",
+					"label": "Flail",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "glaive",
+					"label": "Glaive",
+					"mastery": "Graze",
+					"note": "Martial melee; Graze: On a miss, still deal damage equal to your ability modifier."
+				},
+				{
+					"id": "greataxe",
+					"label": "Greataxe",
+					"mastery": "Cleave",
+					"note": "Martial melee; Cleave: On a melee hit, make a melee attack against a second creature next to the first (once per turn, no ability mod to damage)."
+				},
+				{
+					"id": "greatsword",
+					"label": "Greatsword",
+					"mastery": "Graze",
+					"note": "Martial melee; Graze: On a miss, still deal damage equal to your ability modifier."
+				},
+				{
+					"id": "halberd",
+					"label": "Halberd",
+					"mastery": "Cleave",
+					"note": "Martial melee; Cleave: On a melee hit, make a melee attack against a second creature next to the first (once per turn, no ability mod to damage)."
+				},
+				{
+					"id": "lance",
+					"label": "Lance",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "longsword",
+					"label": "Longsword",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "maul",
+					"label": "Maul",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "morningstar",
+					"label": "Morningstar",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "pike",
+					"label": "Pike",
+					"mastery": "Push",
+					"note": "Martial melee; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "rapier",
+					"label": "Rapier",
+					"mastery": "Vex",
+					"note": "Martial melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "scimitar",
+					"label": "Scimitar",
+					"mastery": "Nick",
+					"note": "Martial melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "shortsword",
+					"label": "Shortsword",
+					"mastery": "Vex",
+					"note": "Martial melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "trident",
+					"label": "Trident",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "warhammer",
+					"label": "Warhammer",
+					"mastery": "Push",
+					"note": "Martial melee; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "war-pick",
+					"label": "War Pick",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "whip",
+					"label": "Whip",
+					"mastery": "Slow",
+					"note": "Martial melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "blowgun",
+					"label": "Blowgun",
+					"mastery": "Vex",
+					"note": "Martial ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "hand-crossbow",
+					"label": "Hand Crossbow",
+					"mastery": "Vex",
+					"note": "Martial ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "heavy-crossbow",
+					"label": "Heavy Crossbow",
+					"mastery": "Push",
+					"note": "Martial ranged; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "longbow",
+					"label": "Longbow",
+					"mastery": "Slow",
+					"note": "Martial ranged; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				}
+			],
+			"prefer": [
+				"greatsword",
+				"greataxe",
+				"longsword",
+				"longbow",
+				"rapier",
+				"shortsword",
+				"scimitar",
+				"handaxe",
+				"dagger",
+				"shortbow",
+				"javelin",
+				"warhammer",
+				"halberd",
+				"glaive",
+				"maul"
+			]
+		},
+		{
+			"id": "ranger.weapon-mastery",
+			"classId": "ranger",
+			"level": 1,
+			"label": "Weapon Mastery",
+			"kind": "multi",
+			"weapons": true,
+			"pickByLevel": [
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2
+			],
+			"options": [
+				{
+					"id": "club",
+					"label": "Club",
+					"mastery": "Slow",
+					"note": "Simple melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "dagger",
+					"label": "Dagger",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "greatclub",
+					"label": "Greatclub",
+					"mastery": "Push",
+					"note": "Simple melee; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "handaxe",
+					"label": "Handaxe",
+					"mastery": "Vex",
+					"note": "Simple melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "javelin",
+					"label": "Javelin",
+					"mastery": "Slow",
+					"note": "Simple melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "light-hammer",
+					"label": "Light Hammer",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "mace",
+					"label": "Mace",
+					"mastery": "Sap",
+					"note": "Simple melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "quarterstaff",
+					"label": "Quarterstaff",
+					"mastery": "Topple",
+					"note": "Simple melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "sickle",
+					"label": "Sickle",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "spear",
+					"label": "Spear",
+					"mastery": "Sap",
+					"note": "Simple melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "dart",
+					"label": "Dart",
+					"mastery": "Vex",
+					"note": "Simple ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "light-crossbow",
+					"label": "Light Crossbow",
+					"mastery": "Slow",
+					"note": "Simple ranged; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "shortbow",
+					"label": "Shortbow",
+					"mastery": "Vex",
+					"note": "Simple ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "sling",
+					"label": "Sling",
+					"mastery": "Slow",
+					"note": "Simple ranged; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "battleaxe",
+					"label": "Battleaxe",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "flail",
+					"label": "Flail",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "glaive",
+					"label": "Glaive",
+					"mastery": "Graze",
+					"note": "Martial melee; Graze: On a miss, still deal damage equal to your ability modifier."
+				},
+				{
+					"id": "greataxe",
+					"label": "Greataxe",
+					"mastery": "Cleave",
+					"note": "Martial melee; Cleave: On a melee hit, make a melee attack against a second creature next to the first (once per turn, no ability mod to damage)."
+				},
+				{
+					"id": "greatsword",
+					"label": "Greatsword",
+					"mastery": "Graze",
+					"note": "Martial melee; Graze: On a miss, still deal damage equal to your ability modifier."
+				},
+				{
+					"id": "halberd",
+					"label": "Halberd",
+					"mastery": "Cleave",
+					"note": "Martial melee; Cleave: On a melee hit, make a melee attack against a second creature next to the first (once per turn, no ability mod to damage)."
+				},
+				{
+					"id": "lance",
+					"label": "Lance",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "longsword",
+					"label": "Longsword",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "maul",
+					"label": "Maul",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "morningstar",
+					"label": "Morningstar",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "pike",
+					"label": "Pike",
+					"mastery": "Push",
+					"note": "Martial melee; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "rapier",
+					"label": "Rapier",
+					"mastery": "Vex",
+					"note": "Martial melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "scimitar",
+					"label": "Scimitar",
+					"mastery": "Nick",
+					"note": "Martial melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "shortsword",
+					"label": "Shortsword",
+					"mastery": "Vex",
+					"note": "Martial melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "trident",
+					"label": "Trident",
+					"mastery": "Topple",
+					"note": "Martial melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "warhammer",
+					"label": "Warhammer",
+					"mastery": "Push",
+					"note": "Martial melee; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "war-pick",
+					"label": "War Pick",
+					"mastery": "Sap",
+					"note": "Martial melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "whip",
+					"label": "Whip",
+					"mastery": "Slow",
+					"note": "Martial melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "blowgun",
+					"label": "Blowgun",
+					"mastery": "Vex",
+					"note": "Martial ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "hand-crossbow",
+					"label": "Hand Crossbow",
+					"mastery": "Vex",
+					"note": "Martial ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "heavy-crossbow",
+					"label": "Heavy Crossbow",
+					"mastery": "Push",
+					"note": "Martial ranged; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "longbow",
+					"label": "Longbow",
+					"mastery": "Slow",
+					"note": "Martial ranged; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				}
+			],
+			"prefer": [
+				"greatsword",
+				"greataxe",
+				"longsword",
+				"longbow",
+				"rapier",
+				"shortsword",
+				"scimitar",
+				"handaxe",
+				"dagger",
+				"shortbow",
+				"javelin",
+				"warhammer",
+				"halberd",
+				"glaive",
+				"maul"
+			]
+		},
+		{
+			"id": "rogue.weapon-mastery",
+			"classId": "rogue",
+			"level": 1,
+			"label": "Weapon Mastery",
+			"kind": "multi",
+			"weapons": true,
+			"pickByLevel": [
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2
+			],
+			"options": [
+				{
+					"id": "club",
+					"label": "Club",
+					"mastery": "Slow",
+					"note": "Simple melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "dagger",
+					"label": "Dagger",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "greatclub",
+					"label": "Greatclub",
+					"mastery": "Push",
+					"note": "Simple melee; Push: On a hit, push a Large or smaller target up to 10 ft away."
+				},
+				{
+					"id": "handaxe",
+					"label": "Handaxe",
+					"mastery": "Vex",
+					"note": "Simple melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "javelin",
+					"label": "Javelin",
+					"mastery": "Slow",
+					"note": "Simple melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "light-hammer",
+					"label": "Light Hammer",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "mace",
+					"label": "Mace",
+					"mastery": "Sap",
+					"note": "Simple melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "quarterstaff",
+					"label": "Quarterstaff",
+					"mastery": "Topple",
+					"note": "Simple melee; Topple: On a hit, force a Constitution save or the target falls Prone."
+				},
+				{
+					"id": "sickle",
+					"label": "Sickle",
+					"mastery": "Nick",
+					"note": "Simple melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "spear",
+					"label": "Spear",
+					"mastery": "Sap",
+					"note": "Simple melee; Sap: On a hit, the target has Disadvantage on its next attack roll."
+				},
+				{
+					"id": "dart",
+					"label": "Dart",
+					"mastery": "Vex",
+					"note": "Simple ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "light-crossbow",
+					"label": "Light Crossbow",
+					"mastery": "Slow",
+					"note": "Simple ranged; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "shortbow",
+					"label": "Shortbow",
+					"mastery": "Vex",
+					"note": "Simple ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "sling",
+					"label": "Sling",
+					"mastery": "Slow",
+					"note": "Simple ranged; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "rapier",
+					"label": "Rapier",
+					"mastery": "Vex",
+					"note": "Martial melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "scimitar",
+					"label": "Scimitar",
+					"mastery": "Nick",
+					"note": "Martial melee; Nick: Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action."
+				},
+				{
+					"id": "shortsword",
+					"label": "Shortsword",
+					"mastery": "Vex",
+					"note": "Martial melee; Vex: On a hit, gain Advantage on your next attack against that target."
+				},
+				{
+					"id": "whip",
+					"label": "Whip",
+					"mastery": "Slow",
+					"note": "Martial melee; Slow: On a hit, the target loses 10 ft of Speed until your next turn."
+				},
+				{
+					"id": "hand-crossbow",
+					"label": "Hand Crossbow",
+					"mastery": "Vex",
+					"note": "Martial ranged; Vex: On a hit, gain Advantage on your next attack against that target."
+				}
+			],
+			"prefer": [
+				"greatsword",
+				"greataxe",
+				"longsword",
+				"longbow",
+				"rapier",
+				"shortsword",
+				"scimitar",
+				"handaxe",
+				"dagger",
+				"shortbow",
+				"javelin",
+				"warhammer",
+				"halberd",
+				"glaive",
+				"maul"
+			]
+		},
+		{
+			"id": "sorcerer.metamagic",
+			"classId": "sorcerer",
+			"level": 2,
+			"label": "Metamagic",
+			"kind": "multi",
+			"detail": true,
+			"pickByLevel": [
+				0,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				4,
+				4,
+				4,
+				4,
+				4,
+				4,
+				4,
+				6,
+				6,
+				6,
+				6
+			],
+			"prefer": [
+				"quickened-spell",
+				"twinned-spell",
+				"subtle-spell",
+				"empowered-spell",
+				"heightened-spell",
+				"careful-spell"
+			],
+			"options": [
+				{
+					"id": "careful-spell",
+					"label": "Careful Spell",
+					"cost": "1 SP",
+					"note": "Chosen creatures automatically succeed on the save against your spell."
+				},
+				{
+					"id": "distant-spell",
+					"label": "Distant Spell",
+					"cost": "1 SP",
+					"note": "Double a spell range, or make a touch spell range 30 ft."
+				},
+				{
+					"id": "empowered-spell",
+					"label": "Empowered Spell",
+					"cost": "1 SP",
+					"note": "Reroll some damage dice (up to your Charisma modifier)."
+				},
+				{
+					"id": "extended-spell",
+					"label": "Extended Spell",
+					"cost": "1 SP",
+					"note": "Double a spell duration (max 24 hours)."
+				},
+				{
+					"id": "heightened-spell",
+					"label": "Heightened Spell",
+					"cost": "2 SP",
+					"note": "One target has Disadvantage on its first save against the spell."
+				},
+				{
+					"id": "quickened-spell",
+					"label": "Quickened Spell",
+					"cost": "2 SP",
+					"note": "Cast a spell that takes an action as a bonus action."
+				},
+				{
+					"id": "seeking-spell",
+					"label": "Seeking Spell",
+					"cost": "1 SP",
+					"note": "Reroll a missed spell attack roll."
+				},
+				{
+					"id": "subtle-spell",
+					"label": "Subtle Spell",
+					"cost": "1 SP",
+					"note": "Cast without Verbal or Somatic components."
+				},
+				{
+					"id": "transmuted-spell",
+					"label": "Transmuted Spell",
+					"cost": "1 SP",
+					"note": "Change the spell damage type to another listed type."
+				},
+				{
+					"id": "twinned-spell",
+					"label": "Twinned Spell",
+					"cost": "1 SP",
+					"note": "Target a second creature with a single-target spell."
+				}
+			]
+		},
+		{
+			"id": "warlock.invocations",
+			"classId": "warlock",
+			"level": 1,
+			"label": "Eldritch Invocations",
+			"kind": "multi",
+			"detail": true,
+			"pickByLevel": [
+				1,
+				3,
+				3,
+				3,
+				5,
+				5,
+				6,
+				6,
+				7,
+				7,
+				7,
+				8,
+				8,
+				8,
+				9,
+				9,
+				9,
+				10,
+				10,
+				10
+			],
+			"prefer": [
+				"pact-of-the-tome",
+				"agonizing-blast-eldritch-blast",
+				"eldritch-mind",
+				"armor-of-shadows",
+				"devil-s-sight",
+				"repelling-blast-eldritch-blast",
+				"fiendish-vigor",
+				"mask-of-many-faces",
+				"misty-visions",
+				"otherworldly-leap",
+				"lessons-of-the-first-ones",
+				"eldritch-spear-eldritch-blast",
+				"one-with-shadows",
+				"ascendant-step",
+				"master-of-myriad-forms",
+				"whispers-of-the-grave",
+				"visions-of-distant-realms",
+				"gift-of-the-depths",
+				"witch-sight"
+			],
+			"options": [
+				{
+					"id": "agonizing-blast-chill-touch",
+					"label": "Agonizing Blast (Chill Touch)",
+					"note": "Add your Charisma modifier to Chill Touch damage rolls.",
+					"requires": {
+						"level": 2,
+						"spell": "Chill Touch"
+					},
+					"effects": [
+						{
+							"type": "damage-bonus",
+							"spell": "Chill Touch",
+							"ability": "cha"
+						}
+					]
+				},
+				{
+					"id": "agonizing-blast-eldritch-blast",
+					"label": "Agonizing Blast (Eldritch Blast)",
+					"note": "Add your Charisma modifier to Eldritch Blast damage rolls.",
+					"requires": {
+						"level": 2,
+						"spell": "Eldritch Blast"
+					},
+					"effects": [
+						{
+							"type": "damage-bonus",
+							"spell": "Eldritch Blast",
+							"ability": "cha"
+						}
+					]
+				},
+				{
+					"id": "agonizing-blast-mind-sliver",
+					"label": "Agonizing Blast (Mind Sliver)",
+					"note": "Add your Charisma modifier to Mind Sliver damage rolls.",
+					"requires": {
+						"level": 2,
+						"spell": "Mind Sliver"
+					},
+					"effects": [
+						{
+							"type": "damage-bonus",
+							"spell": "Mind Sliver",
+							"ability": "cha"
+						}
+					]
+				},
+				{
+					"id": "agonizing-blast-poison-spray",
+					"label": "Agonizing Blast (Poison Spray)",
+					"note": "Add your Charisma modifier to Poison Spray damage rolls.",
+					"requires": {
+						"level": 2,
+						"spell": "Poison Spray"
+					},
+					"effects": [
+						{
+							"type": "damage-bonus",
+							"spell": "Poison Spray",
+							"ability": "cha"
+						}
+					]
+				},
+				{
+					"id": "agonizing-blast-thunderclap",
+					"label": "Agonizing Blast (Thunderclap)",
+					"note": "Add your Charisma modifier to Thunderclap damage rolls.",
+					"requires": {
+						"level": 2,
+						"spell": "Thunderclap"
+					},
+					"effects": [
+						{
+							"type": "damage-bonus",
+							"spell": "Thunderclap",
+							"ability": "cha"
+						}
+					]
+				},
+				{
+					"id": "agonizing-blast-toll-the-dead",
+					"label": "Agonizing Blast (Toll the Dead)",
+					"note": "Add your Charisma modifier to Toll the Dead damage rolls.",
+					"requires": {
+						"level": 2,
+						"spell": "Toll the Dead"
+					},
+					"effects": [
+						{
+							"type": "damage-bonus",
+							"spell": "Toll the Dead",
+							"ability": "cha"
+						}
+					]
+				},
+				{
+					"id": "armor-of-shadows",
+					"label": "Armor of Shadows",
+					"note": "Cast Mage Armor on yourself at will, no slot.",
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "cha",
+							"spells": [
+								{
+									"name": "Mage Armor",
+									"level": 1,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "ascendant-step",
+					"label": "Ascendant Step",
+					"note": "Cast Levitate on yourself at will, no slot.",
+					"requires": {
+						"level": 5
+					},
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "cha",
+							"spells": [
+								{
+									"name": "Levitate",
+									"level": 2,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "call-of-the-void",
+					"label": "Call of the Void",
+					"note": "Find Familiar via Pact of the Legion may be a Fel Imp or Voidwalker, with extra familiar benefits.",
+					"requires": {
+						"level": 5,
+						"options": [
+							"pact-of-the-legion"
+						]
+					},
+					"effects": []
+				},
+				{
+					"id": "curse-of-corruption",
+					"label": "Curse of Corruption",
+					"note": "Enemies cursed by your Warlock spell can take Necrotic damage equal to your Charisma modifier at turn start.",
+					"requires": {
+						"level": 5
+					},
+					"effects": []
+				},
+				{
+					"id": "devil-s-sight",
+					"label": "Devil's Sight",
+					"note": "See normally in Dim Light and Darkness (even magical) within 120 ft.",
+					"requires": {
+						"level": 2
+					},
+					"effects": []
+				},
+				{
+					"id": "devouring-blade",
+					"label": "Devouring Blade",
+					"note": "Thirsting Blade grants two extra attacks instead of one.",
+					"requires": {
+						"level": 12,
+						"options": [
+							"thirsting-blade"
+						]
+					},
+					"effects": []
+				},
+				{
+					"id": "eldritch-mind",
+					"label": "Eldritch Mind",
+					"note": "Advantage on Constitution saves to maintain Concentration.",
+					"effects": []
+				},
+				{
+					"id": "eldritch-smite",
+					"label": "Eldritch Smite",
+					"note": "Once per turn, expend a Pact Magic slot on a pact weapon hit for extra Force damage and Prone.",
+					"requires": {
+						"level": 5,
+						"options": [
+							"pact-of-the-blade"
+						]
+					},
+					"effects": []
+				},
+				{
+					"id": "eldritch-spear-eldritch-blast",
+					"label": "Eldritch Spear (Eldritch Blast)",
+					"note": "Eldritch Blast range increases by 30 ft per Warlock level.",
+					"requires": {
+						"level": 2,
+						"spell": "Eldritch Blast"
+					},
+					"effects": []
+				},
+				{
+					"id": "eldritch-spear-mind-sliver",
+					"label": "Eldritch Spear (Mind Sliver)",
+					"note": "Mind Sliver range increases by 30 ft per Warlock level.",
+					"requires": {
+						"level": 2,
+						"spell": "Mind Sliver"
+					},
+					"effects": []
+				},
+				{
+					"id": "eldritch-spear-poison-spray",
+					"label": "Eldritch Spear (Poison Spray)",
+					"note": "Poison Spray range increases by 30 ft per Warlock level.",
+					"requires": {
+						"level": 2,
+						"spell": "Poison Spray"
+					},
+					"effects": []
+				},
+				{
+					"id": "eldritch-spear-toll-the-dead",
+					"label": "Eldritch Spear (Toll the Dead)",
+					"note": "Toll the Dead range increases by 30 ft per Warlock level.",
+					"requires": {
+						"level": 2,
+						"spell": "Toll the Dead"
+					},
+					"effects": []
+				},
+				{
+					"id": "expendable-minions",
+					"label": "Expendable Minions",
+					"note": "When your familiar or a summoned creature dies, someone within 60 ft regains HP equal to Warlock level + Cha mod.",
+					"requires": {
+						"level": 9,
+						"options": [
+							"pact-of-the-chain",
+							"pact-of-the-legion"
+						]
+					},
+					"effects": []
+				},
+				{
+					"id": "fiendish-vigor",
+					"label": "Fiendish Vigor",
+					"note": "Cast False Life on yourself at will, no slot, always with maximum temporary HP.",
+					"requires": {
+						"level": 2
+					},
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "cha",
+							"spells": [
+								{
+									"name": "False Life",
+									"level": 1,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "gaze-of-two-minds",
+					"label": "Gaze of Two Minds",
+					"note": "Bonus action: perceive through a touched willing creature senses.",
+					"requires": {
+						"level": 5
+					},
+					"effects": []
+				},
+				{
+					"id": "gift-of-the-depths",
+					"label": "Gift of the Depths",
+					"note": "Breathe underwater, Swim Speed equal to your Speed, and Water Breathing once per Long Rest.",
+					"requires": {
+						"level": 5
+					},
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "cha",
+							"spells": [
+								{
+									"name": "Water Breathing",
+									"level": 3,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "gift-of-the-protectors",
+					"label": "Gift of the Protectors",
+					"note": "Book of Shadows page names creatures that drop to 1 HP instead of 0 (once each per Long Rest).",
+					"requires": {
+						"level": 9,
+						"options": [
+							"pact-of-the-tome"
+						]
+					},
+					"effects": []
+				},
+				{
+					"id": "health-funnel",
+					"label": "Health Funnel",
+					"note": "Spend Hit Dice to give temporary HP to your familiar or a commanded Fiend.",
+					"requires": {
+						"level": 2,
+						"options": [
+							"pact-of-the-chain",
+							"pact-of-the-legion"
+						]
+					},
+					"effects": []
+				},
+				{
+					"id": "investment-of-the-chain-master",
+					"label": "Investment of the Chain Master",
+					"note": "Familiar gains Fly or Swim Speed, better attacks, save DC, and Resistance.",
+					"requires": {
+						"level": 5,
+						"options": [
+							"pact-of-the-chain"
+						]
+					},
+					"effects": []
+				},
+				{
+					"id": "legion-summoning",
+					"label": "Legion Summoning",
+					"note": "Cast Planar Binding once per Long Rest without a slot (summons a Fiend).",
+					"requires": {
+						"level": 9,
+						"options": [
+							"pact-of-the-legion"
+						]
+					},
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "cha",
+							"spells": [
+								{
+									"name": "Planar Binding",
+									"level": 5,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "lessons-of-the-first-ones",
+					"label": "Lessons of the First Ones",
+					"note": "Gain one Origin feat of your choice (chosen below).",
+					"requires": {
+						"level": 2
+					},
+					"effects": []
+				},
+				{
+					"id": "lifedrinker",
+					"label": "Lifedrinker",
+					"note": "Pact weapon hit adds 1d6 Necrotic/Psychic/Radiant and lets you spend a Hit Die to heal.",
+					"requires": {
+						"level": 9,
+						"options": [
+							"pact-of-the-blade"
+						]
+					},
+					"effects": []
+				},
+				{
+					"id": "mask-of-many-faces",
+					"label": "Mask of Many Faces",
+					"note": "Cast Disguise Self at will, no slot.",
+					"requires": {
+						"level": 2
+					},
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "cha",
+							"spells": [
+								{
+									"name": "Disguise Self",
+									"level": 1,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "master-demonologist",
+					"label": "Master Demonologist",
+					"note": "Fiends you command also deal your Hex extra damage.",
+					"requires": {
+						"level": 5,
+						"options": [
+							"pact-of-the-chain",
+							"pact-of-the-legion"
+						]
+					},
+					"effects": []
+				},
+				{
+					"id": "master-of-myriad-forms",
+					"label": "Master of Myriad Forms",
+					"note": "Cast Alter Self at will, no slot.",
+					"requires": {
+						"level": 5
+					},
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "cha",
+							"spells": [
+								{
+									"name": "Alter Self",
+									"level": 2,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "misty-visions",
+					"label": "Misty Visions",
+					"note": "Cast Silent Image at will, no slot.",
+					"requires": {
+						"level": 2
+					},
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "cha",
+							"spells": [
+								{
+									"name": "Silent Image",
+									"level": 1,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "one-with-shadows",
+					"label": "One with Shadows",
+					"note": "In Dim Light or Darkness, cast Invisibility on yourself at will.",
+					"requires": {
+						"level": 5
+					},
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "cha",
+							"spells": [
+								{
+									"name": "Invisibility",
+									"level": 2,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "otherworldly-leap",
+					"label": "Otherworldly Leap",
+					"note": "Cast Jump on yourself at will, no slot.",
+					"requires": {
+						"level": 2
+					},
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "cha",
+							"spells": [
+								{
+									"name": "Jump",
+									"level": 1,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "pact-of-the-blade",
+					"label": "Pact of the Blade",
+					"note": "Bonus action: conjure or bond a pact weapon (Simple or Martial melee).",
+					"effects": []
+				},
+				{
+					"id": "pact-of-the-chain",
+					"label": "Pact of the Chain",
+					"note": "Learn Find Familiar (no slot) with special familiar forms.",
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "cha",
+							"spells": [
+								{
+									"name": "Find Familiar",
+									"level": 1,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "pact-of-the-legion",
+					"label": "Pact of the Legion",
+					"note": "Learn Find Familiar (no slot) as a Fel Imp; extra Fiend features.",
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "cha",
+							"spells": [
+								{
+									"name": "Find Familiar",
+									"level": 1,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "pact-of-the-tome",
+					"label": "Pact of the Tome",
+					"note": "Book of Shadows: 3 cantrips and 2 level 1 rituals from any class list, prepared as Warlock spells.",
+					"effects": [
+						{
+							"type": "choose-spells",
+							"list": "any",
+							"level": 0,
+							"count": 3,
+							"countsAs": "warlock"
+						},
+						{
+							"type": "choose-spells",
+							"list": "any",
+							"level": 1,
+							"count": 2,
+							"countsAs": "warlock",
+							"ritual": true
+						}
+					]
+				},
+				{
+					"id": "repelling-blast-chill-touch",
+					"label": "Repelling Blast (Chill Touch)",
+					"note": "When Chill Touch hits a Large or smaller creature, push it up to 10 ft.",
+					"requires": {
+						"level": 2,
+						"spell": "Chill Touch"
+					},
+					"effects": []
+				},
+				{
+					"id": "repelling-blast-eldritch-blast",
+					"label": "Repelling Blast (Eldritch Blast)",
+					"note": "When Eldritch Blast hits a Large or smaller creature, push it up to 10 ft.",
+					"requires": {
+						"level": 2,
+						"spell": "Eldritch Blast"
+					},
+					"effects": []
+				},
+				{
+					"id": "thirsting-blade",
+					"label": "Thirsting Blade",
+					"note": "Extra Attack with your pact weapon (attack twice).",
+					"requires": {
+						"level": 5,
+						"options": [
+							"pact-of-the-blade"
+						]
+					},
+					"effects": []
+				},
+				{
+					"id": "visions-of-distant-realms",
+					"label": "Visions of Distant Realms",
+					"note": "Cast Arcane Eye at will, no slot.",
+					"requires": {
+						"level": 9
+					},
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "cha",
+							"spells": [
+								{
+									"name": "Arcane Eye",
+									"level": 4,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "whispers-of-the-grave",
+					"label": "Whispers of the Grave",
+					"note": "Cast Speak with Dead at will, no slot.",
+					"requires": {
+						"level": 7
+					},
+					"effects": [
+						{
+							"type": "grant-spells",
+							"ability": "cha",
+							"spells": [
+								{
+									"name": "Speak with Dead",
+									"level": 3,
+									"from": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "witch-sight",
+					"label": "Witch Sight",
+					"note": "Truesight 30 ft.",
+					"requires": {
+						"level": 15
+					},
+					"effects": []
+				}
+			]
+		},
+		{
+			"id": "warlock.lessons",
+			"classId": "warlock",
+			"level": 2,
+			"label": "Lessons of the First Ones (Origin feat)",
+			"kind": "option",
+			"fromFeats": "origin",
+			"when": {
+				"choice": "warlock.invocations",
+				"option": "lessons-of-the-first-ones"
+			}
+		},
+		{
+			"id": "warlock.arcanum-6",
+			"classId": "warlock",
+			"level": 11,
+			"label": "Mystic Arcanum (level 6)",
+			"kind": "spells",
+			"pick": 1,
+			"spells": {
+				"lists": [
+					"warlock"
+				],
+				"minLevel": 6,
+				"maxLevel": 6,
+				"countsAs": "warlock",
+				"store": "spells",
+				"prefer": [
+					"Eyebite",
+					"Circle of Death",
+					"Finger of Death",
+					"Plane Shift",
+					"Etherealness",
+					"Dominate Monster",
+					"Power Word Stun",
+					"Power Word Kill",
+					"Foresight",
+					"True Polymorph"
+				]
+			},
+			"options": []
+		},
+		{
+			"id": "warlock.arcanum-7",
+			"classId": "warlock",
+			"level": 13,
+			"label": "Mystic Arcanum (level 7)",
+			"kind": "spells",
+			"pick": 1,
+			"spells": {
+				"lists": [
+					"warlock"
+				],
+				"minLevel": 7,
+				"maxLevel": 7,
+				"countsAs": "warlock",
+				"store": "spells",
+				"prefer": [
+					"Eyebite",
+					"Circle of Death",
+					"Finger of Death",
+					"Plane Shift",
+					"Etherealness",
+					"Dominate Monster",
+					"Power Word Stun",
+					"Power Word Kill",
+					"Foresight",
+					"True Polymorph"
+				]
+			},
+			"options": []
+		},
+		{
+			"id": "warlock.arcanum-8",
+			"classId": "warlock",
+			"level": 15,
+			"label": "Mystic Arcanum (level 8)",
+			"kind": "spells",
+			"pick": 1,
+			"spells": {
+				"lists": [
+					"warlock"
+				],
+				"minLevel": 8,
+				"maxLevel": 8,
+				"countsAs": "warlock",
+				"store": "spells",
+				"prefer": [
+					"Eyebite",
+					"Circle of Death",
+					"Finger of Death",
+					"Plane Shift",
+					"Etherealness",
+					"Dominate Monster",
+					"Power Word Stun",
+					"Power Word Kill",
+					"Foresight",
+					"True Polymorph"
+				]
+			},
+			"options": []
+		},
+		{
+			"id": "warlock.arcanum-9",
+			"classId": "warlock",
+			"level": 17,
+			"label": "Mystic Arcanum (level 9)",
+			"kind": "spells",
+			"pick": 1,
+			"spells": {
+				"lists": [
+					"warlock"
+				],
+				"minLevel": 9,
+				"maxLevel": 9,
+				"countsAs": "warlock",
+				"store": "spells",
+				"prefer": [
+					"Eyebite",
+					"Circle of Death",
+					"Finger of Death",
+					"Plane Shift",
+					"Etherealness",
+					"Dominate Monster",
+					"Power Word Stun",
+					"Power Word Kill",
+					"Foresight",
+					"True Polymorph"
+				]
+			},
+			"options": []
+		},
+		{
+			"id": "bard.magical-secrets",
+			"classId": "bard",
+			"level": 10,
+			"label": "Magical Secrets",
+			"kind": "spells",
+			"pick": 2,
+			"spells": {
+				"lists": [
+					"cleric",
+					"druid",
+					"wizard"
+				],
+				"exclude": [
+					"bard"
+				],
+				"minLevel": 1,
+				"maxLevel": "caster",
+				"countsAs": "bard",
+				"store": "spells",
+				"countsPrepared": true,
+				"prefer": [
+					"Counterspell",
+					"Spirit Guardians",
+					"Fireball",
+					"Revivify",
+					"Haste",
+					"Banishment",
+					"Conjure Animals"
+				]
+			},
+			"options": []
+		},
+		{
+			"id": "wizard.spellbook",
+			"classId": "wizard",
+			"level": 1,
+			"label": "Spellbook",
+			"kind": "spells",
+			"pickByLevel": [
+				6,
+				8,
+				10,
+				12,
+				14,
+				16,
+				18,
+				20,
+				22,
+				24,
+				26,
+				28,
+				30,
+				32,
+				34,
+				36,
+				38,
+				40,
+				42,
+				44
+			],
+			"spells": {
+				"lists": [
+					"wizard"
+				],
+				"minLevel": 1,
+				"maxLevel": "caster",
+				"countsAs": "wizard",
+				"store": "choices",
+				"prefer": [
+					"Detect Magic",
+					"Feather Fall",
+					"Mage Armor",
+					"Magic Missile",
+					"Sleep",
+					"Shield",
+					"Find Familiar",
+					"Misty Step",
+					"Counterspell",
+					"Fireball"
+				]
+			},
+			"options": []
+		},
+		{
+			"id": "druid.wild-shape-forms",
+			"classId": "druid",
+			"level": 2,
+			"label": "Wild Shape: known forms",
+			"kind": "multi",
+			"pickByLevel": [
+				0,
+				4,
+				4,
+				6,
+				6,
+				6,
+				6,
+				8,
+				8,
+				8,
+				8,
+				8,
+				8,
+				8,
+				8,
+				8,
+				8,
+				8,
+				8,
+				8
+			],
+			"prefer": [
+				"rat",
+				"riding-horse",
+				"spider",
+				"wolf",
+				"panther",
+				"black-bear",
+				"crocodile",
+				"brown-bear",
+				"giant-spider",
+				"dire-wolf",
+				"lion",
+				"tiger",
+				"hawk",
+				"owl"
+			],
+			"options": [
+				{
+					"id": "ape",
+					"label": "Ape",
+					"note": "Medium Beast, CR 1/2",
+					"requires": {
+						"level": 4
+					}
+				},
+				{
+					"id": "badger",
+					"label": "Badger",
+					"note": "Tiny Beast, CR 0",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "bat",
+					"label": "Bat",
+					"note": "Tiny Beast, CR 0, Fly Speed",
+					"requires": {
+						"level": 8
+					}
+				},
+				{
+					"id": "black-bear",
+					"label": "Black Bear",
+					"note": "Medium Beast, CR 1/2",
+					"requires": {
+						"level": 4
+					}
+				},
+				{
+					"id": "boar",
+					"label": "Boar",
+					"note": "Medium Beast, CR 1/4",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "brown-bear",
+					"label": "Brown Bear",
+					"note": "Large Beast, CR 1",
+					"requires": {
+						"level": 8
+					}
+				},
+				{
+					"id": "camel",
+					"label": "Camel",
+					"note": "Large Beast, CR 1/8",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "cat",
+					"label": "Cat",
+					"note": "Tiny Beast, CR 0",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "constrictor-snake",
+					"label": "Constrictor Snake",
+					"note": "Large Beast, CR 1/4",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "crab",
+					"label": "Crab",
+					"note": "Tiny Beast, CR 0",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "crocodile",
+					"label": "Crocodile",
+					"note": "Large Beast, CR 1/2",
+					"requires": {
+						"level": 4
+					}
+				},
+				{
+					"id": "dire-wolf",
+					"label": "Dire Wolf",
+					"note": "Large Beast, CR 1",
+					"requires": {
+						"level": 8
+					}
+				},
+				{
+					"id": "draft-horse",
+					"label": "Draft Horse",
+					"note": "Large Beast, CR 1/4",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "elk",
+					"label": "Elk",
+					"note": "Large Beast, CR 1/4",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "frog",
+					"label": "Frog",
+					"note": "Tiny Beast, CR 0",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "giant-badger",
+					"label": "Giant Badger",
+					"note": "Medium Beast, CR 1/4",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "giant-crab",
+					"label": "Giant Crab",
+					"note": "Medium Beast, CR 1/8",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "giant-goat",
+					"label": "Giant Goat",
+					"note": "Large Beast, CR 1/2",
+					"requires": {
+						"level": 4
+					}
+				},
+				{
+					"id": "giant-seahorse",
+					"label": "Giant Seahorse",
+					"note": "Large Beast, CR 1/2",
+					"requires": {
+						"level": 4
+					}
+				},
+				{
+					"id": "giant-spider",
+					"label": "Giant Spider",
+					"note": "Large Beast, CR 1",
+					"requires": {
+						"level": 8
+					}
+				},
+				{
+					"id": "giant-weasel",
+					"label": "Giant Weasel",
+					"note": "Medium Beast, CR 1/8",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "goat",
+					"label": "Goat",
+					"note": "Medium Beast, CR 0",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "hawk",
+					"label": "Hawk",
+					"note": "Tiny Beast, CR 0, Fly Speed",
+					"requires": {
+						"level": 8
+					}
+				},
+				{
+					"id": "lion",
+					"label": "Lion",
+					"note": "Large Beast, CR 1",
+					"requires": {
+						"level": 8
+					}
+				},
+				{
+					"id": "lizard",
+					"label": "Lizard",
+					"note": "Tiny Beast, CR 0",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "mastiff",
+					"label": "Mastiff",
+					"note": "Medium Beast, CR 1/8",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "mule",
+					"label": "Mule",
+					"note": "Medium Beast, CR 1/8",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "octopus",
+					"label": "Octopus",
+					"note": "Small Beast, CR 0",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "owl",
+					"label": "Owl",
+					"note": "Tiny Beast, CR 0, Fly Speed",
+					"requires": {
+						"level": 8
+					}
+				},
+				{
+					"id": "panther",
+					"label": "Panther",
+					"note": "Medium Beast, CR 1/4",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "pony",
+					"label": "Pony",
+					"note": "Medium Beast, CR 1/8",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "rat",
+					"label": "Rat",
+					"note": "Tiny Beast, CR 0",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "raven",
+					"label": "Raven",
+					"note": "Tiny Beast, CR 0, Fly Speed",
+					"requires": {
+						"level": 8
+					}
+				},
+				{
+					"id": "reef-shark",
+					"label": "Reef Shark",
+					"note": "Medium Beast, CR 1/2",
+					"requires": {
+						"level": 4
+					}
+				},
+				{
+					"id": "riding-horse",
+					"label": "Riding Horse",
+					"note": "Large Beast, CR 1/4",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "scorpion",
+					"label": "Scorpion",
+					"note": "Tiny Beast, CR 0",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "spider",
+					"label": "Spider",
+					"note": "Tiny Beast, CR 0",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "tiger",
+					"label": "Tiger",
+					"note": "Large Beast, CR 1",
+					"requires": {
+						"level": 8
+					}
+				},
+				{
+					"id": "venomous-snake",
+					"label": "Venomous Snake",
+					"note": "Tiny Beast, CR 1/8",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "warhorse",
+					"label": "Warhorse",
+					"note": "Large Beast, CR 1/2",
+					"requires": {
+						"level": 4
+					}
+				},
+				{
+					"id": "weasel",
+					"label": "Weasel",
+					"note": "Tiny Beast, CR 0",
+					"requires": {
+						"level": 2
+					}
+				},
+				{
+					"id": "wolf",
+					"label": "Wolf",
+					"note": "Medium Beast, CR 1/4",
+					"requires": {
+						"level": 2
+					}
+				}
+			]
+		},
+		{
+			"id": "druid.elemental-fury",
+			"classId": "druid",
+			"level": 7,
+			"label": "Elemental Fury",
+			"kind": "option",
+			"options": [
+				{
+					"id": "potent-spellcasting",
+					"label": "Potent Spellcasting",
+					"note": "Add your Wisdom modifier to Druid cantrip damage.",
+					"effects": [
+						{
+							"type": "note",
+							"text": "Elemental Fury: Potent Spellcasting - add your Wisdom modifier to damage from Druid cantrips."
+						}
+					]
+				},
+				{
+					"id": "primal-strike",
+					"label": "Primal Strike",
+					"note": "Once per turn, a weapon or Beast-form hit deals +1d8 Cold, Fire, Lightning, or Thunder (8d at level 15).",
+					"effects": [
+						{
+							"type": "note",
+							"text": "Elemental Fury: Primal Strike - once per turn, +1d8 Cold/Fire/Lightning/Thunder on a weapon or Beast-form hit (2d8 from level 15)."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "cleric.blessed-strikes",
+			"classId": "cleric",
+			"level": 7,
+			"label": "Blessed Strikes",
+			"kind": "option",
+			"options": [
+				{
+					"id": "divine-strike",
+					"label": "Divine Strike",
+					"note": "Once per turn, a weapon hit deals +1d8 Necrotic or Radiant (2d8 at level 14).",
+					"effects": [
+						{
+							"type": "note",
+							"text": "Blessed Strikes: Divine Strike - once per turn, +1d8 Necrotic or Radiant on a weapon hit (2d8 from level 14)."
+						}
+					]
+				},
+				{
+					"id": "potent-spellcasting",
+					"label": "Potent Spellcasting",
+					"note": "Add your Wisdom modifier to Cleric cantrip damage.",
+					"effects": [
+						{
+							"type": "note",
+							"text": "Blessed Strikes: Potent Spellcasting - add your Wisdom modifier to damage from Cleric cantrips."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "barbarian.primal-knowledge",
+			"classId": "barbarian",
+			"level": 3,
+			"label": "Primal Knowledge (skill)",
+			"kind": "skill",
+			"pick": 1,
+			"options": [
+				"animal-handling",
+				"athletics",
+				"intimidation",
+				"nature",
+				"perception",
+				"survival"
+			]
+		}
+	],
+	"speciesEffects": {
+		"aasimar": [
+			{
+				"type": "resistance",
+				"value": "Necrotic"
+			},
+			{
+				"type": "resistance",
+				"value": "Radiant"
+			},
+			{
+				"type": "grant-spells",
+				"ability": "cha",
+				"spells": [
+					{
+						"name": "Light",
+						"level": 0,
+						"from": 1
+					}
+				]
+			},
+			{
+				"type": "note",
+				"text": "Healing Hands: Magic action, heal d4s equal to Proficiency Bonus; once per Long Rest"
+			}
+		],
+		"dwarf": [
+			{
+				"type": "resistance",
+				"value": "Poison"
+			},
+			{
+				"type": "stat",
+				"target": "hp-per-level",
+				"value": 1
+			},
+			{
+				"type": "stat",
+				"target": "darkvision",
+				"value": 120
+			}
+		],
+		"tiefling": [
+			{
+				"type": "grant-spells",
+				"ability": "choice:tiefling.ability",
+				"spells": [
+					{
+						"name": "Thaumaturgy",
+						"level": 0,
+						"from": 1
+					}
+				]
+			}
+		],
+		"orc": [
+			{
+				"type": "stat",
+				"target": "darkvision",
+				"value": 120
+			}
+		]
+	},
+	"masteryNotes": {
+		"Cleave": "On a melee hit, make a melee attack against a second creature next to the first (once per turn, no ability mod to damage).",
+		"Graze": "On a miss, still deal damage equal to your ability modifier.",
+		"Nick": "Make the extra Light-weapon attack as part of the Attack action instead of as a bonus action.",
+		"Push": "On a hit, push a Large or smaller target up to 10 ft away.",
+		"Sap": "On a hit, the target has Disadvantage on its next attack roll.",
+		"Slow": "On a hit, the target loses 10 ft of Speed until your next turn.",
+		"Topple": "On a hit, force a Constitution save or the target falls Prone.",
+		"Vex": "On a hit, gain Advantage on your next attack against that target."
+	}
+}

@@ -1,3 +1,268 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+
+/* Parchment theme taken from the supplied design (dnd-character-creator). */
+:root {
+	--bg: #d9c393;
+	--card: #f6ebcd;
+	--paper: #ead9ae; /* inset / secondary surface */
+	--selected: #e8cd8f;
+	--border: #b59a63;
+	--border-strong: #8a6a3c;
+	--fg: #2b1a10;
+	--muted: #5c432d;
+	--accent: #7a1f17;
+	--accent-fg: #fbf0d4;
+	--head: #6e1a13;
+	--gold: #c9a24b;
+	--warn: #8a5a00;
+	--err: #8a2a20;
+	--ok: #1f5030;
+	--font: 'Inter', system-ui, sans-serif;
+	--display: 'Alegreya SC', Alegreya, serif;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--font);
+	font-size: 14px;
+	line-height: 1.5;
+}
+.page {
+	min-height: 100vh;
+	background: #e6d3a6 url('/background.jpg') center / cover fixed;
+}
+h1,
+h2 {
+	color: var(--head);
+	font-family: var(--display);
+	margin: 0;
+}
+h1 {
+	font-size: 28px;
+}
+h2 {
+	font-size: 20px;
+}
+a {
+	color: var(--accent);
+}
+a:hover {
+	color: #5a130e;
+}
+button {
+	font-family: inherit;
+	cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+	outline: 3px solid #1d4ed8;
+	outline-offset: 2px;
+}
+.display {
+	font-family: var(--display);
+	font-weight: 800;
+	color: var(--fg);
+}
+.muted {
+	color: var(--muted);
+}
+th {
+	text-transform: uppercase;
+	font-size: 0.7rem;
+	letter-spacing: 0.04em;
+	color: var(--muted);
+	font-weight: 700;
+}
+.pagebox {
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 32px;
+	box-sizing: border-box;
+}
+
+/* ---------- Cards ---------- */
+.card {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 16px;
+}
+label.card {
+	border: 2px solid var(--border);
+	padding: 14px 16px;
+	cursor: pointer;
+}
+label.card:has(input[type='radio']:checked) {
+	border-color: var(--accent);
+	background: var(--selected);
+}
+label.card:hover {
+	border-color: var(--border-strong);
+}
+.tile {
+	width: 2.8rem;
+	height: 2.8rem;
+	display: grid;
+	place-items: center;
+	font-size: 1.5rem;
+	border-radius: 14px;
+	background: var(--paper);
+	border: 1px solid var(--border);
+	margin-bottom: 0.6rem;
+}
+.step-no {
+	display: none;
+}
+
+/* ---------- Buttons & forms ---------- */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 16px;
+	border-radius: 8px;
+	border: 1px solid var(--border-strong);
+	background: transparent;
+	color: var(--fg);
+	font-weight: 600;
+	font-size: 14px;
+	text-decoration: none;
+}
+.btn:hover {
+	background: var(--paper);
+	color: var(--fg);
+}
+.btn.primary {
+	border: 0;
+	background: var(--accent);
+	color: var(--accent-fg);
+	font-weight: 700;
+}
+.btn.primary:hover {
+	background: #5f160f;
+	color: var(--accent-fg);
+}
+.btn.danger {
+	border-color: var(--err);
+	color: var(--accent);
+}
+.btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+	background: var(--card);
+	color: var(--fg);
+	border: 1px solid var(--border-strong);
+	border-radius: 8px;
+	font-family: var(--font);
+	font-size: 14px;
+}
+input:not([type='checkbox']):not([type='radio']),
+select {
+	min-height: 40px;
+	padding-top: 0;
+	padding-bottom: 0;
+}
+input::placeholder {
+	color: var(--muted);
+}
+input[type='checkbox'],
+input[type='radio'] {
+	accent-color: var(--accent);
+	background-color: var(--card);
+	border-color: var(--border-strong);
+}
+input[type='radio']:checked,
+input[type='checkbox']:checked {
+	background-color: var(--accent);
+	border-color: var(--accent);
+}
+.badge {
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	border: 1px solid var(--border);
+	background: var(--paper);
+	border-radius: 999px;
+	padding: 1px 8px;
+	color: var(--muted);
+	white-space: nowrap;
+}
+.err {
+	color: var(--err);
+}
+.warn {
+	color: var(--warn);
+}
+.ok {
+	color: var(--ok);
+}
+.stat {
+	text-align: center;
+}
+.stat b {
+	display: block;
+	font-size: 1.5rem;
+}
+
+/* The character sheet is always white paper (printable). */
+.sheet input:not([type='checkbox']):not([type='radio']),
+.sheet select,
+.sheet textarea {
+	color: #111;
+	font-family: ui-sans-serif, system-ui, sans-serif;
+	border-radius: 2px;
+	min-height: 0;
+}
+.sheet input[type='checkbox'],
+.sheet input[type='radio'] {
+	background-color: #fff;
+	border-color: #222;
+}
+.sheet input[type='checkbox']:checked {
+	background-color: #222;
+}
+.sheet .btn {
+	background: #fff;
+	color: #111;
+	border-color: #555;
+	min-height: 0;
+	padding: 2px 8px;
+	border-radius: 6px;
+	font-size: 12px;
+}
+
+@media print {
+	.no-print {
+		display: none !important;
+	}
+	body {
+		background: #fff !important;
+	}
+	.page {
+		background: #fff !important;
+	}
+	.pagebox {
+		max-width: none;
+		padding: 0;
+	}
+	.card {
+		break-inside: avoid;
+	}
+	@page {
+		margin: 10mm;
+	}
+}
