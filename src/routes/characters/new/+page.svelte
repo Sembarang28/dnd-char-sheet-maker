@@ -20,7 +20,7 @@
 	} from '../../../lib/data/content';
 	import { computeDerived, fmt, validateCharacter } from '../../../lib/rules/engine';
 	import { autofill, randomCharacter } from '../../../lib/data/autofill';
-	import { migrate, clearDraft, loadDraft, newCharacter, saveDraft } from '../../../lib/storage';
+	import { migrate, clearDraft, loadDraft, saveDraft } from '../../../lib/storage';
 	import AbilityBuilder from '../../../lib/components/AbilityBuilder.svelte';
 	import AsiPicker from '../../../lib/components/AsiPicker.svelte';
 	import ItemPicker from '../../../lib/components/ItemPicker.svelte';
@@ -95,7 +95,7 @@
 	let hover = $state<PV>(null);
 	let featHover = $state<{ name: string; level: number } | null>(null);
 	let featPin = $state<FeatureRef>(null);
-	let c = $state<Character>(newCharacter());
+	let c = $state<Character>(store.blank());
 	let loaded = $state(false);
 	let saved = $state('');
 	let tried = $state(false);
@@ -295,7 +295,7 @@
 	}
 	function reset() {
 		clearDraft();
-		c = newCharacter();
+		c = store.blank();
 		step = 0;
 	}
 </script>

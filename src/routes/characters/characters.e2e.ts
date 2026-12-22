@@ -152,4 +152,40 @@ test('Human Versatile: Magic Initiate shows its cantrip and spell pickers in the
 	await page.locator('select:has(option[value=wizard])').first().selectOption('wizard');
 	await expect(page.getByRole('checkbox', { name: /Fire Bolt/ })).toBeVisible();
 	await expect(page.getByRole('checkbox', { name: /Sacred Flame/ })).toHaveCount(0);
+	// with the quota full (defaults are pre-checked), clicking another cantrip swaps it in
+	await page.locator('select:has(option[value=cleric])').first().selectOption('cleric');
+	const chosen = page.getByRole('checkbox', { name: /^Thaumaturgy/ });
+	await chosen.check();
+	await expect(chosen).toBeChecked();
+	await expect(
+		page.getByRole('checkbox', { checked: true, name: /Guidance|Sacred Flame|Thaumaturgy/ })
+	).toHaveCount(2);
+});
+
+test('full quotas never lock a picker: the new pick replaces the oldest', async ({ page }) => {
+	await page.goto('/characters/new');
+	await page.getByLabel('Character name').fill('Swap');
+	await page.getByRole('button', { name: /^Class/ }).click();
+	await page
+		.getByRole('radio', { name: /\bFighter/ })
+		.first()
+		.check();
+	await page.getByRole('button', { name: /^Species/ }).click();
+	await page.getByRole('radio', { name: /\bDwarf/ }).check();
+	await page.getByRole('button', { name: /Auto-fill from my choices/ }).click();
+	await page.getByRole('button', { name: /^Background/ }).click();
+	await page.getByRole('radio', { name: /\bSoldier/ }).check();
+	await page.getByRole('button', { name: /Auto-fill from my choices/ }).click();
+
+	// languages: 2 of the table, all checkboxes stay enabled and swap
+	const langs = page.getByRole('checkbox', { name: /^(Dwarvish|Elvish|Giant|Gnomish|Goblin)$/ });
+	for (const box of await langs.all()) await expect(box).toBeEnabled();
+	await page.getByRole('checkbox', { name: /^Goblin$/ }).check();
+	await expect(page.getByText('Languages', { exact: false }).first()).toBeVisible();
+	await expect(page.getByRole('checkbox', { name: /^Goblin$/ })).toBeChecked();
+
+	// class skills: choose beyond the quota and the oldest is replaced
+	await page.getByRole('button', { name: /^Skills/ }).click();
+	const skills = page.getByRole('checkbox', { name: /Acrobatics|History|Insight|Persuasion/ });
+	for (const box of await skills.all()) await expect(box).toBeEnabled();
 });

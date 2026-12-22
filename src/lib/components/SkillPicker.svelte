@@ -15,9 +15,10 @@
 				)
 	);
 	function toggle(id: string) {
+		const max = cls?.skillChoices ?? c.classSkills.length + 1;
 		c.classSkills = c.classSkills.includes(id)
 			? c.classSkills.filter((s) => s !== id)
-			: [...c.classSkills, id];
+			: [...c.classSkills.slice(Math.max(0, c.classSkills.length - max + 1)), id];
 	}
 </script>
 
@@ -32,12 +33,7 @@
 		{#each options as s (s.id)}
 			{@const on = c.classSkills.includes(s.id)}
 			<label class="flex items-center gap-2">
-				<input
-					type="checkbox"
-					checked={on}
-					disabled={!on && c.classSkills.length >= cls.skillChoices}
-					onchange={() => toggle(s.id)}
-				/>
+				<input type="checkbox" checked={on} onchange={() => toggle(s.id)} />
 				{s.name} <span class="muted text-xs">({s.ability.toUpperCase()})</span>
 			</label>
 		{/each}

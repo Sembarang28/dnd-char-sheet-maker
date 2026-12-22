@@ -67,8 +67,9 @@
 	function toggleMulti(d: ChoiceDef, id: string) {
 		const cur = picked(c, d.id);
 		const max = pickOf(d, c.level);
-		if (!cur.includes(id) && cur.length >= max) return;
-		const next = pruneMulti(c, d, cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]);
+		// full quota: the new pick replaces the oldest one instead of being refused
+		const base = !cur.includes(id) && cur.length >= max ? cur.slice(cur.length - max + 1) : cur;
+		const next = pruneMulti(c, d, base.includes(id) ? base.filter((x) => x !== id) : [...base, id]);
 		c.choices = { ...c.choices, [d.id]: next };
 		dropDependents();
 		prune();
@@ -77,16 +78,18 @@
 		const cur = picked(c, d.id);
 		const next = cur.includes(skill)
 			? cur.filter((x) => x !== skill)
-			: cur.length < max
-				? [...cur, skill]
-				: cur;
+			: [...cur.slice(Math.max(0, cur.length - max + 1)), skill];
 		c.choices = { ...c.choices, [d.id]: next };
 	}
 	function toggleCantrip(choiceId: string, name: string, level: number, max: number) {
 		const mine = c.spells.filter((s) => s.from === choiceId);
 		if (mine.some((s) => s.name === name))
 			c.spells = c.spells.filter((s) => !(s.from === choiceId && s.name === name));
-		else if (mine.length < max && !c.spells.some((s) => s.name === name))
+		else if (!c.spells.some((s) => s.name === name)) {
+			if (mine.length >= max) {
+				const drop = mine[0];
+				c.spells = c.spells.filter((s) => s.id !== drop.id);
+			}
 			c.spells.push({
 				id: crypto.randomUUID(),
 				name,
@@ -95,13 +98,14 @@
 				notes: '',
 				from: choiceId
 			});
+		}
 	}
 	function toggleBook(d: ChoiceDef, name: string, max: number) {
 		const cur = picked(c, d.id);
-		if (!cur.includes(name) && cur.length >= max) return;
+		const base = !cur.includes(name) && cur.length >= max ? cur.slice(cur.length - max + 1) : cur;
 		c.choices = {
 			...c.choices,
-			[d.id]: cur.includes(name) ? cur.filter((x) => x !== name) : [...cur, name]
+			[d.id]: base.includes(name) ? base.filter((x) => x !== name) : [...base, name]
 		};
 	}
 	const picks = $derived(choiceEffects(c).spellPicks);
@@ -142,7 +146,6 @@
 						<input
 							type="checkbox"
 							checked={on}
-							disabled={!on && mine.length >= p.count}
 							onchange={() => toggleCantrip(p.choiceId, s.name, s.level, p.count)}
 						/>
 						<span>
@@ -203,7 +206,7 @@
 						<input
 							type="checkbox"
 							checked={on}
-							disabled={(!on && sel.length >= max) || (!ok && !on)}
+							disabled={!ok && !on}
 							onchange={() => toggleMulti(d, o.id)}
 						/>
 						<b>{o.label}</b>
@@ -240,12 +243,7 @@
 						{@const on = sel.includes(s.name)}
 						<li>
 							<label class="flex items-start gap-2">
-								<input
-									type="checkbox"
-									checked={on}
-									disabled={!on && sel.length >= max}
-									onchange={() => toggleBook(d, s.name, max)}
-								/>
+								<input type="checkbox" checked={on} onchange={() => toggleBook(d, s.name, max)} />
 								<span>
 									{s.name} <span class="badge">L{s.level}</span>
 									{#each rollChips(s) as chip (chip)}<span class="badge">🎲 {chip}</span>{/each}
@@ -269,7 +267,6 @@
 						<input
 							type="checkbox"
 							checked={sel.includes(sk)}
-							disabled={!sel.includes(sk) && sel.length >= d.pick}
 							onchange={() => toggleExpertise(d, sk, d.pick)}
 						/>
 						{skillName(sk)}
@@ -292,7 +289,6 @@
 							<input
 								type="checkbox"
 								checked={sel.includes(sk)}
-								disabled={!sel.includes(sk) && sel.length >= d.pick}
 								onchange={() => toggleExpertise(d, sk, d.pick)}
 							/>
 							{skillName(sk)}

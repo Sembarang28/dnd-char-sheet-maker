@@ -69,13 +69,13 @@
 			? cur.filter((x) => x !== v)
 			: cur.length < max
 				? [...cur, v]
-				: cur;
+				: [...cur.slice(1), v]; // full: the new pick replaces the oldest one
 		c.choices = { ...c.choices, [id]: next };
 		sync();
 	}
 	function toggleLang(l: string) {
 		const cur = c.languages ?? [];
-		c.languages = cur.includes(l) ? cur.filter((x) => x !== l) : cur.length < 2 ? [...cur, l] : cur;
+		c.languages = cur.includes(l) ? cur.filter((x) => x !== l) : [...cur.slice(-1), l];
 	}
 	function setEquip(o: 'A' | 'B') {
 		c.choices = { ...c.choices, 'origin.bg.equip': [o] };
@@ -123,7 +123,6 @@
 										<input
 											type="checkbox"
 											checked={sel.includes(o.id)}
-											disabled={!sel.includes(o.id) && sel.length >= d.pick}
 											onchange={() => toggle(d.id, o.id, d.pick)}
 										/>
 										{o.label}
@@ -192,7 +191,6 @@
 							<input
 								type="checkbox"
 								checked={(c.languages ?? []).includes(l)}
-								disabled={!(c.languages ?? []).includes(l) && (c.languages ?? []).length >= 2}
 								onchange={() => toggleLang(l)}
 							/>
 							{l}

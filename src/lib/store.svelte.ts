@@ -53,8 +53,11 @@ class AppStore {
 	applyTheme() {
 		document.documentElement.classList.toggle('dark', this.settings.theme === 'dark');
 	}
+	/** A fresh character that starts with the rule sources selected in Settings. */
 	blank() {
-		return newCharacter();
+		const c = newCharacter();
+		if (this.settings.activeSources.length) c.sourceIds = [...this.settings.activeSources];
+		return c;
 	}
 }
 
