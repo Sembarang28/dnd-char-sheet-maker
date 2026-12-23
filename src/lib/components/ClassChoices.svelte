@@ -109,6 +109,10 @@
 		};
 	}
 	const picks = $derived(choiceEffects(c).spellPicks);
+	/** Spells already granted by species, background or subclass: picking them again adds nothing. */
+	const grantedBy = $derived(
+		new Map(choiceEffects(c).grants.map((g) => [g.name.toLowerCase(), g.source]))
+	);
 	const owns = (d: ChoiceDef, choiceId: string) =>
 		d.kind === 'multi' ? choiceId.startsWith(d.id + ':') : choiceId === d.id;
 	const picksFor = (d: ChoiceDef) =>
@@ -141,11 +145,13 @@
 		<ul class="mt-2 grid max-h-96 gap-1 overflow-auto sm:grid-cols-2">
 			{#each poolOf(p) as s (s.id)}
 				{@const on = mine.some((m) => m.name === s.name)}
+				{@const source = grantedBy.get(s.name.toLowerCase())}
 				<li>
 					<label class="flex items-start gap-2">
 						<input
 							type="checkbox"
 							checked={on}
+							disabled={!on && !!source}
 							onchange={() => toggleCantrip(p.choiceId, s.name, s.level, p.count)}
 						/>
 						<span>
@@ -154,6 +160,7 @@
 									L{s.level}
 								</span>{/if}
 							{#each rollChips(s) as chip (chip)}<span class="badge">🎲 {chip}</span>{/each}
+							{#if source}<span class="badge">already from {source}</span>{/if}
 							<small class="muted block">{s.desc}</small>
 						</span>
 					</label>

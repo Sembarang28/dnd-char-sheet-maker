@@ -39,7 +39,11 @@
 			c.choices?.['human.versatile']?.[0] ?? '',
 			c.choices?.['origin.bg.tool']?.[0] ?? '',
 			(c.languages ?? []).join(),
-			c.classSkills.join()
+			c.classSkills.join(),
+			c.spells
+				.filter((x) => x.from)
+				.map((x) => x.name)
+				.join()
 		].join('|');
 		if (s === sig || (mode === 'full' && !c.backgroundId)) return;
 		sig = s;
@@ -48,7 +52,7 @@
 
 	function sync() {
 		const next: Character = $state.snapshot(c);
-		resolveOrigin(next, known);
+		resolveOrigin(next, known, { keepPartial: true });
 		syncBackgroundGear(next);
 		if (JSON.stringify(next.choices) !== JSON.stringify(c.choices)) c.choices = next.choices;
 		if (JSON.stringify(next.languages) !== JSON.stringify(c.languages))
@@ -75,6 +79,7 @@
 	}
 	function toggleLang(l: string) {
 		const cur = c.languages ?? [];
+		c.choices = { ...c.choices, 'origin.languages': ['manual'] };
 		c.languages = cur.includes(l) ? cur.filter((x) => x !== l) : [...cur.slice(-1), l];
 	}
 	function setEquip(o: 'A' | 'B') {

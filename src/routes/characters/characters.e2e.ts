@@ -189,3 +189,72 @@ test('full quotas never lock a picker: the new pick replaces the oldest', async 
 	const skills = page.getByRole('checkbox', { name: /Acrobatics|History|Insight|Persuasion/ });
 	for (const box of await skills.all()) await expect(box).toBeEnabled();
 });
+
+test('unchecking a species or background pick does not check another one', async ({ page }) => {
+	await page.goto('/characters/new');
+	await page.getByLabel('Character name').fill('Uncheck');
+	await page.getByRole('button', { name: /^Class/ }).click();
+	await page
+		.getByRole('radio', { name: /\bFighter/ })
+		.first()
+		.check();
+	await page.getByRole('button', { name: /^Species/ }).click();
+	await page.getByRole('radio', { name: /\bHuman/ }).check();
+	await page.getByRole('radio', { name: /Magic Initiate/ }).check();
+	await page.getByRole('button', { name: /Auto-fill from my choices/ }).click();
+	const cantrips = page.getByRole('checkbox', {
+		checked: true,
+		name: /Guidance|Sacred Flame|Thaumaturgy/
+	});
+	await expect(cantrips).toHaveCount(2);
+	await cantrips.first().click();
+	await expect(cantrips).toHaveCount(1);
+
+	await page.getByRole('button', { name: /^Background/ }).click();
+	await page.getByRole('radio', { name: /\bSoldier/ }).check();
+	const langs = page.getByRole('checkbox', {
+		checked: true,
+		name: /^(Common Sign Language|Draconic|Dwarvish|Elvish|Giant|Gnomish|Goblin|Halfling|Orc)$/
+	});
+	await expect(langs).toHaveCount(2);
+	await langs.first().click();
+	await expect(langs).toHaveCount(1);
+	await langs.first().click();
+	await expect(langs).toHaveCount(0);
+
+	// still unchecked after leaving the step and coming back
+	await page.getByRole('button', { name: /^Species/ }).click();
+	await expect(cantrips).toHaveCount(1);
+	await page.getByRole('button', { name: /^Background/ }).click();
+	await expect(langs).toHaveCount(0);
+});
+
+test('Blessed Warrior cantrips never duplicate the background Magic Initiate ones', async ({
+	page
+}) => {
+	const toClass = async () => {
+		await page.getByRole('button', { name: /^Class/ }).click();
+		await page.getByLabel('Level').fill('2');
+		await page.getByLabel('Level').blur();
+		await page
+			.getByRole('radio', { name: /\bPaladin/ })
+			.first()
+			.check();
+		await page.getByRole('radio', { name: /Blessed Warrior/ }).check();
+	};
+	await page.goto('/characters/new');
+	await page.getByLabel('Character name').fill('Dup');
+	// class first: the background then has to avoid the class cantrips
+	await toClass();
+	await page.getByRole('checkbox', { name: /Sacred Flame/ }).check();
+	await page.getByRole('checkbox', { name: /Guidance/ }).check();
+	await page.getByRole('button', { name: /^Species/ }).click();
+	await page.getByRole('radio', { name: /\bDwarf/ }).check();
+	await page.getByRole('button', { name: /^Background/ }).click();
+	await page.getByRole('radio', { name: /\bAcolyte/ }).check();
+	await expect(page.getByText('Two cantrips (2/2)')).toBeVisible();
+	await expect(page.getByRole('checkbox', { name: /^(Sacred Flame|Guidance)$/ })).toHaveCount(0);
+	// and the class picker shows what the background already grants
+	await page.getByRole('button', { name: /^Class/ }).click();
+	await expect(page.getByRole('checkbox', { name: /already from Magic Initiate/ })).toHaveCount(2);
+});

@@ -225,10 +225,14 @@ export function originChoices(c: Who, known: Set<string> = new Set()): OriginCho
 					{ id: 'cha', label: 'Charisma' }
 				]
 			});
+			// a spell the class already picked (e.g. Blessed Warrior) would be a wasted duplicate
+			const classPicked = new Set(
+				(c as Partial<Character>).spells?.filter((s) => s.from).map((s) => s.name)
+			);
 			const pool = (lvl: number) =>
 				list
 					? spellsOfClass(list)
-							.filter((s) => s.level === lvl)
+							.filter((s) => s.level === lvl && !classPicked.has(s.name))
 							.map((s) => ({ id: s.name, label: s.name }))
 					: [];
 			out.push({ id: `${k}.cantrips`, label: 'Two cantrips', group: g, pick: 2, options: pool(0) });
@@ -266,20 +270,28 @@ function defaultFor(c: Who, d: OriginChoice, have: string[]): string[] {
 	return out;
 }
 
-/** Default every missing/invalid origin choice and language pick (idempotent). */
-export function resolveOrigin(c: Pick<Character, 'choices' | 'languages'> & Who, known: Set<string> = new Set()): void {
+/**
+ * Default every missing/invalid origin choice and language pick (idempotent).
+ * `keepPartial` (used while the player is picking) leaves an under-quota selection alone,
+ * so unchecking a box does not immediately check another one.
+ */
+export function resolveOrigin(c: Pick<Character, 'choices' | 'languages'> & Who, known: Set<string> = new Set(), { keepPartial = false } = {}): void {
 	c.choices ??= {};
 	// languages: exactly 2 from the Standard Languages table
 	const langs = (c.languages ?? []).filter((l) => STANDARD_LANGUAGES.includes(l));
 	const lang = [...new Set(langs)].slice(0, 2);
 	for (const p of [...(LANG_PREF[c.speciesId] ?? []), 'Dwarvish', 'Elvish', 'Giant', 'Gnomish', 'Goblin', 'Halfling', 'Orc', 'Draconic', 'Common Sign Language'])
 		if (lang.length < 2 && STANDARD_LANGUAGES.includes(p) && !lang.includes(p)) lang.push(p);
-	c.languages = lang;
+	// `origin.languages` marks that the player has picked languages by hand
+	c.languages = keepPartial && c.choices['origin.languages'] ? [...new Set(langs)].slice(0, 2) : lang;
 	// choices: iterate because Magic Initiate spells depend on the list
 	for (let pass = 0; pass < 6; pass++) {
 		let changed = false;
 		for (const d of originChoices(c, known)) {
 			const cur = picks(c, d.id);
+			const ids = d.options.map((o) => o.id);
+			if (keepPartial && c.choices[d.id] && cur.length <= d.pick && cur.every((x) => ids.includes(x)))
+				continue;
 			const next = defaultFor(c, d, cur);
 			if (next.join('\u0000') !== cur.join('\u0000')) {
 				c.choices[d.id] = next;

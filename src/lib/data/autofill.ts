@@ -240,8 +240,11 @@ export function resolveChoices(c: Character): void {
 			const i = prefer.indexOf(n);
 			return i < 0 ? 99 : i;
 		};
+		const granted = new Set(choiceEffects(c).grants.map((g) => g.name.toLowerCase()));
 		const pool = spellPool(p, c.sourceIds)
-			.filter((sp) => !c.spells.some((x) => x.name === sp.name))
+			.filter(
+				(sp) => !granted.has(sp.name.toLowerCase()) && !c.spells.some((x) => x.name === sp.name)
+			)
 			.sort(
 				(a, b) =>
 					// 'any list' picks (Pact of the Tome) avoid the Warlock's own list so recommended spells stay free
