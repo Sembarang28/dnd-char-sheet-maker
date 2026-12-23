@@ -16,6 +16,7 @@ async function startCharacter(
 		.getByRole('radio', { name: new RegExp('\\b' + o.cls) })
 		.first()
 		.check();
+	await page.getByRole('button', { name: /Auto-fill from my choices/ }).click();
 	await page.getByRole('button', { name: /^Species/ }).click();
 	await page.getByRole('radio', { name: new RegExp('\\b' + o.species) }).check();
 	await page.getByRole('button', { name: /Auto-fill from my choices/ }).click();
@@ -71,7 +72,7 @@ test('Codex search keeps focus while typing and filters live', async ({ page }) 
 test('Elf lineage: required choice, spells by level, and Wood Elf speed', async ({ page }) => {
 	await page.goto('/characters/new');
 	await page.getByLabel('Character name').fill('Elara');
-	await page.getByRole('button', { name: 'Next' }).click();
+	await page.getByRole('button', { name: /^Species/ }).click();
 	await page.getByRole('radio', { name: /^Elf/ }).check();
 	await expect(page.getByText('Choose an option for Elven Lineage.')).toBeVisible();
 	await page.getByRole('radio', { name: /^Wood Elf/ }).check();
@@ -101,6 +102,7 @@ test('hover shows explanations in the right panel', async ({ page }) => {
 	await page.getByRole('radio', { name: /\bWizard/ }).check();
 	await page.getByRole('radio', { name: /Evoker/ }).hover();
 	await expect(page.getByLabel('Option details')).toContainText('elemental blasts');
+	await page.getByRole('button', { name: /Auto-fill from my choices/ }).click();
 	await page.getByRole('button', { name: /^Species/ }).click();
 	await page.getByRole('radio', { name: /\bHuman/ }).hover();
 	await expect(page.getByLabel('Option details')).toContainText('versatile');
@@ -140,6 +142,7 @@ test('Human Versatile: Magic Initiate shows its cantrip and spell pickers in the
 		.getByRole('radio', { name: /\bFighter/ })
 		.first()
 		.check();
+	await page.getByRole('button', { name: /Auto-fill from my choices/ }).click();
 	await page.getByRole('button', { name: /^Species/ }).click();
 	await page.getByRole('radio', { name: /\bHuman/ }).check();
 	await page.getByRole('radio', { name: /Magic Initiate/ }).check();
@@ -170,6 +173,7 @@ test('full quotas never lock a picker: the new pick replaces the oldest', async 
 		.getByRole('radio', { name: /\bFighter/ })
 		.first()
 		.check();
+	await page.getByRole('button', { name: /Auto-fill from my choices/ }).click();
 	await page.getByRole('button', { name: /^Species/ }).click();
 	await page.getByRole('radio', { name: /\bDwarf/ }).check();
 	await page.getByRole('button', { name: /Auto-fill from my choices/ }).click();
@@ -198,6 +202,7 @@ test('unchecking a species or background pick does not check another one', async
 		.getByRole('radio', { name: /\bFighter/ })
 		.first()
 		.check();
+	await page.getByRole('button', { name: /Auto-fill from my choices/ }).click();
 	await page.getByRole('button', { name: /^Species/ }).click();
 	await page.getByRole('radio', { name: /\bHuman/ }).check();
 	await page.getByRole('radio', { name: /Magic Initiate/ }).check();
@@ -240,6 +245,7 @@ test('Blessed Warrior cantrips never duplicate the background Magic Initiate one
 			.getByRole('radio', { name: /\bPaladin/ })
 			.first()
 			.check();
+		await page.getByRole('button', { name: /Auto-fill from my choices/ }).click();
 		await page.getByRole('radio', { name: /Blessed Warrior/ }).check();
 	};
 	await page.goto('/characters/new');

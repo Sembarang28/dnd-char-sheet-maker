@@ -44,9 +44,9 @@
 
 	const steps = [
 		'Identity & sources',
+		'Class',
 		'Species',
 		'Background',
-		'Class',
 		'Ability scores',
 		'Skills',
 		'Spells',
@@ -56,9 +56,9 @@
 	];
 	const heads = [
 		'Who is your character?',
+		'Choose a class',
 		'Choose a species',
 		'Choose a background',
-		'Choose a class',
 		'Set ability scores',
 		'Choose skills',
 		'Choose spells',
@@ -68,9 +68,9 @@
 	];
 	const subs = [
 		'Name, level, alignment, and the books you are using.',
+		'Your class sets how you fight, your hit die, and saving throws.',
 		'Species sets your size, speed, and natural traits.',
 		'Your background gives skills, an origin feat, and an ability bonus.',
-		'Your class sets how you fight, your hit die, and saving throws.',
 		'Standard array, point buy, random, or manual. Highlighted cards are your class’s primary abilities.',
 		'Pick the skills your class lets you learn, plus expertise if you have it.',
 		'Cantrips and prepared spells, limited by your class and level.',
@@ -80,9 +80,9 @@
 	];
 	const stepIcons = [
 		UI_PATH.pen,
+		CLASS_PATH.Fighter,
 		UI_PATH.people,
 		UI_PATH.scroll,
-		CLASS_PATH.Fighter,
 		UI_PATH.dice,
 		UI_PATH.star,
 		UI_PATH.spark,
@@ -119,9 +119,9 @@
 	const errors = $derived(issues.filter((i) => i.level === 'error'));
 	const stepFields: string[][] = [
 		['name', 'sources'],
+		['class', 'level', 'subclass', 'choices'],
 		['species', 'speciesChoices'],
 		['background'],
-		['class', 'level', 'subclass', 'choices'],
 		['abilities', 'bgBonus', 'asi'],
 		['skills', 'expertise'],
 		[],
@@ -262,13 +262,13 @@
 	}
 	// Right panel: the hovered/focused item, otherwise the current selection.
 	const selectedPreview = $derived<PV>(
-		step === 1 && c.speciesId
+		step === 2 && c.speciesId
 			? { type: 'species', id: c.speciesId }
-			: step === 2 && c.backgroundId
+			: step === 3 && c.backgroundId
 				? { type: 'background', id: c.backgroundId }
-				: step === 3 && c.subclassId
+				: step === 1 && c.subclassId
 					? { type: 'subclass', id: c.subclassId }
-					: step === 3 && c.classId
+					: step === 1 && c.classId
 						? { type: 'class', id: c.classId }
 						: null
 	);
@@ -416,54 +416,6 @@
 					</p>
 				</fieldset>
 			{:else if step === 1}
-				<div class="grid gap-2 sm:grid-cols-3">
-					{#each bySource(SPECIES, active) as s (s.id)}
-						<label
-							class="card flex cursor-pointer items-center justify-between"
-							class:ring-2={c.speciesId === s.id}
-							{...hv('species', s.id)}
-						>
-							<span>
-								<input
-									type="radio"
-									name="species"
-									checked={c.speciesId === s.id}
-									onchange={() => pickSpecies(s.id)}
-								/>
-								{s.name}
-								<span class="muted text-xs">· {s.size}, {s.speed} ft</span>
-							</span>
-							<SourceBadge id={s.sourceId} />
-						</label>
-					{/each}
-				</div>
-				{#if c.speciesId}<ClassChoices bind:c scope="species" kinds="all" />{/if}
-				{#if c.speciesId === 'human'}<OriginExtras bind:c mode="human" />{/if}
-			{:else if step === 2}
-				<div class="grid gap-2 sm:grid-cols-2">
-					{#each bySource(BACKGROUNDS, active) as b (b.id)}
-						<label
-							class="card cursor-pointer"
-							title={BACKGROUND_DESC[b.id]}
-							{...hv('background', b.id)}
-						>
-							<input
-								type="radio"
-								name="bg"
-								checked={c.backgroundId === b.id}
-								onchange={() => pickBackground(b.id)}
-							/>
-							<Icon type="background" id={b.id} /><b>{b.name}</b>
-							<SourceBadge id={b.sourceId} />
-							<span class="muted block text-xs">
-								Ability: {b.abilities.join('/').toUpperCase()} · Skill: {b.skills.join(', ')} · Feat:
-								{b.feat}
-							</span>
-						</label>
-					{/each}
-				</div>
-				<OriginExtras bind:c />
-			{:else if step === 3}
 				<div
 					style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 16px; margin-bottom: 16px; border-radius: 12px; background: #f6ebcd; border: 1px solid #b59a63"
 				>
@@ -550,6 +502,54 @@
 						/>
 					</div>
 				{/if}
+			{:else if step === 2}
+				<div class="grid gap-2 sm:grid-cols-3">
+					{#each bySource(SPECIES, active) as s (s.id)}
+						<label
+							class="card flex cursor-pointer items-center justify-between"
+							class:ring-2={c.speciesId === s.id}
+							{...hv('species', s.id)}
+						>
+							<span>
+								<input
+									type="radio"
+									name="species"
+									checked={c.speciesId === s.id}
+									onchange={() => pickSpecies(s.id)}
+								/>
+								{s.name}
+								<span class="muted text-xs">· {s.size}, {s.speed} ft</span>
+							</span>
+							<SourceBadge id={s.sourceId} />
+						</label>
+					{/each}
+				</div>
+				{#if c.speciesId}<ClassChoices bind:c scope="species" kinds="all" />{/if}
+				{#if c.speciesId === 'human'}<OriginExtras bind:c mode="human" />{/if}
+			{:else if step === 3}
+				<div class="grid gap-2 sm:grid-cols-2">
+					{#each bySource(BACKGROUNDS, active) as b (b.id)}
+						<label
+							class="card cursor-pointer"
+							title={BACKGROUND_DESC[b.id]}
+							{...hv('background', b.id)}
+						>
+							<input
+								type="radio"
+								name="bg"
+								checked={c.backgroundId === b.id}
+								onchange={() => pickBackground(b.id)}
+							/>
+							<Icon type="background" id={b.id} /><b>{b.name}</b>
+							<SourceBadge id={b.sourceId} />
+							<span class="muted block text-xs">
+								Ability: {b.abilities.join('/').toUpperCase()} · Skill: {b.skills.join(', ')} · Feat:
+								{b.feat}
+							</span>
+						</label>
+					{/each}
+				</div>
+				<OriginExtras bind:c />
 			{:else if step === 4}
 				<AbilityBuilder bind:c />
 				<AsiPicker bind:c />
@@ -691,7 +691,7 @@
 				Original summary; full rules are in the source books.
 			</p>
 		{/if}
-		{#if step === 3}
+		{#if step === 1}
 			<ClassInfo classId={infoClassId} subclassId={infoSubId} feature={infoFeature} />
 		{:else if step >= 1 && step <= 3}
 			<InfoPanel {preview} />

@@ -13,6 +13,7 @@ async function makeLevel20(page: Page, cls: string, species: string, background:
 		.getByRole('radio', { name: new RegExp('\\b' + cap(cls)) })
 		.first()
 		.check();
+	await page.getByRole('button', { name: /Auto-fill from my choices/ }).click();
 	await page.getByRole('button', { name: /^Species/ }).click();
 	await page.getByRole('radio', { name: new RegExp('\\b' + cap(species)) }).check();
 	await page.getByRole('button', { name: /Auto-fill from my choices/ }).click();
