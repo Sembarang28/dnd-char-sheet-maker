@@ -426,7 +426,14 @@
 							min="1"
 							max="20"
 							value={c.level}
-							onchange={(e) => setLevel(+e.currentTarget.value)}
+							oninput={(e) => {
+								if (+e.currentTarget.value > 20) e.currentTarget.value = '20';
+							}}
+							onchange={(e) => {
+								setLevel(+e.currentTarget.value);
+								// show the clamped level even when the stored value did not change
+								e.currentTarget.value = String(c.level);
+							}}
 							style="width: 88px"
 						/>
 					</label>
@@ -608,6 +615,21 @@
 					</label>
 					<label class="block">
 						Flaws <textarea class="w-full" rows="3" bind:value={c.flaws}></textarea>
+					</label>
+				</div>
+				<div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+					{#each [['age', 'Age'], ['height', 'Height'], ['weight', 'Weight'], ['eyes', 'Eyes'], ['skin', 'Skin'], ['hair', 'Hair']] as const as [k, label] (k)}
+						<label class="block">{label} <input class="w-full" bind:value={c[k]} /></label>
+					{/each}
+				</div>
+				<div class="mt-4 grid gap-3 sm:grid-cols-2">
+					<label class="block">
+						Character appearance
+						<textarea class="w-full" rows="5" bind:value={c.appearance}></textarea>
+					</label>
+					<label class="block">
+						Character backstory
+						<textarea class="w-full" rows="5" bind:value={c.backstory}></textarea>
 					</label>
 				</div>
 				<fieldset class="mt-4 grid gap-2 sm:grid-cols-3">

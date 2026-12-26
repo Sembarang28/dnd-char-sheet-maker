@@ -264,3 +264,27 @@ test('Blessed Warrior cantrips never duplicate the background Magic Initiate one
 	await page.getByRole('button', { name: /^Class/ }).click();
 	await expect(page.getByRole('checkbox', { name: /already from Magic Initiate/ })).toHaveCount(2);
 });
+
+test('level stops at 20, and appearance details reach the sheet', async ({ page }) => {
+	await page.goto('/characters/new');
+	await page.getByLabel('Character name').fill('Cap');
+	await page.getByRole('button', { name: /^Class/ }).click();
+	const level = page.getByLabel('Level');
+	for (const typed of ['25', '99']) {
+		await level.fill(typed);
+		await level.blur();
+		await expect(level).toHaveValue('20');
+	}
+
+	await page.getByRole('button', { name: /random character/ }).click();
+	await page.getByRole('button', { name: /^Personality/ }).click();
+	const fields = ['Age', 'Height', 'Weight', 'Eyes', 'Skin', 'Hair'];
+	for (const f of [...fields, 'Character appearance', 'Character backstory'])
+		await page.getByLabel(f, { exact: true }).fill(`my ${f}`);
+	await page.getByRole('button', { name: /^Review/ }).click();
+	await page.getByRole('button', { name: 'Save character' }).click();
+	for (const f of fields)
+		await expect(page.getByLabel(f.toUpperCase(), { exact: true })).toHaveValue(`my ${f}`);
+	for (const f of ['Character appearance', 'Character backstory'])
+		await expect(page.getByLabel(f, { exact: true })).toHaveValue(`my ${f}`);
+});
